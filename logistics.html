@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Доставка Китай → Россия | 中国到俄罗斯物流报价</title>
+<meta name="description" content="Доставка из Китая в Россию, выкуп Taobao и Pinduoduo. 中国到俄罗斯物流、淘宝拼多多代买、供应商寻源，按重量城市查报价。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1b2d;color:#eef3f9;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 48px}
+.langbar{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;gap:8px;padding:10px 0;background:#0f1b2d}
+.langbar button{width:auto;margin:0;padding:8px 18px;border-radius:999px;background:#1b2c44;color:#b9c7d8;font-size:15px;border:1px solid #2c425f}
+.langbar button.on{background:#ff8a1e;color:#fff;border-color:#ff8a1e}
+header{padding:14px 4px 8px;text-align:center}
+.logo{font-size:15px;letter-spacing:2px;color:#ffb347;font-weight:700}
+h1{font-size:30px;line-height:1.2;margin:10px 0}
+.sub{color:#b9c7d8;font-size:15px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.badge{background:#1b2c44;border:1px solid #2c425f;border-radius:999px;padding:6px 12px;font-size:13px}
+.card{background:#16263c;border:1px solid #263c58;border-radius:18px;padding:18px;margin:14px 0}
+h2{font-size:20px;margin-bottom:12px}
+label{display:block;font-size:14px;color:#b9c7d8;margin:12px 0 6px}
+select,input{width:100%;padding:13px;border-radius:12px;border:1px solid #33506f;background:#0f1b2d;color:#fff;font-size:17px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;color:#eef3f9}
+.check input{width:20px;height:20px;accent-color:#ff8a1e}
+button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:#ff8a1e;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+button:active{opacity:.85}
+.result{display:none;margin-top:16px;background:#0f2a1c;border:1px solid #1f5c3a;border-radius:14px;padding:16px}
+.price{font-size:28px;font-weight:800;color:#7ee2a8}
+.note{font-size:13px;color:#b9c7d8;margin-top:8px}
+.copy{background:#23405f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{background:#1b2c44;border-radius:14px;padding:14px}
+.svc .ic{font-size:26px}
+.svc b{display:block;margin:6px 0 4px}
+.svc p{font-size:13px;color:#b9c7d8}
+.step{display:flex;gap:12px;margin:12px 0}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:#ff8a1e;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step p{font-size:14px;color:#cfdbe9}
+.warn{background:#2c2113;border:1px solid #6b4d1c;border-radius:14px;padding:14px;font-size:14px;color:#f2d7ae}
+a.btn{display:block;text-align:center;text-decoration:none;margin-top:10px;padding:15px;border-radius:14px;background:#ff8a1e;color:#fff;font-weight:700;font-size:16px}
+a.btn.alt{background:#23405f}
+footer{text-align:center;color:#7d90a8;font-size:12px;margin-top:24px}
+@media(max-width:480px){h1{font-size:25px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langbar">
+<button id="btnRu" class="on" onclick="setLang('ru')">Русский</button>
+<button id="btnZh" onclick="setLang('zh')">中文</button>
+</div>
+<header>
+<div class="logo">CHINA → RUSSIA LOGISTICS</div>
+<h1 data-i18n="h1">📦 Доставка из Китая в Россию</h1>
+<p class="sub" data-i18n="sub">Малые посылки · Выкуп Taobao / Pinduoduo · Поиск поставщиков и фабрик</p>
+<div class="badges"><span class="badge" data-i18n="b1">⏱ ~20 дней</span><span class="badge" data-i18n="b2">📸 Фото упаковки</span><span class="badge" data-i18n="b3">🏭 Склад в Китае</span><span class="badge" data-i18n="b4">✉️ Ответ в DM</span></div>
+</header>
+
+<section class="card" id="calc">
+<h2 data-i18n="calcTitle">🧮 Рассчитать посылку</h2>
+<label data-i18n="cityLabel">Город доставки</label>
+<select id="city">
+<option value="moscow" data-ru="Москва" data-zh="莫斯科">Москва</option>
+<option value="spb" data-ru="Санкт-Петербург" data-zh="圣彼得堡">Санкт-Петербург</option>
+<option value="kazan" data-ru="Казань" data-zh="喀山">Казань</option>
+<option value="ekb" data-ru="Екатеринбург" data-zh="叶卡捷琳堡">Екатеринбург</option>
+<option value="nnov" data-ru="Нижний Новгород" data-zh="下诺夫哥罗德">Нижний Новгород</option>
+<option value="rostov" data-ru="Ростов-на-Дону" data-zh="罗斯托夫">Ростов-на-Дону</option>
+<option value="krasnodar" data-ru="Краснодар" data-zh="克拉斯诺达尔">Краснодар</option>
+<option value="other" data-ru="Другой город (уточним в DM)" data-zh="其他城市（私信确认）">Другой город (уточним в DM)</option>
+</select>
+<div class="row">
+<div><label data-i18n="weightLabel">Вес, кг</label><input id="weight" type="number" inputmode="decimal" min="0.1" step="0.1" value="2"></div>
+<div><label data-i18n="typeLabel">Тип товара</label>
+<select id="type">
+<option value="normal" data-ru="Обычный" data-zh="普通货物">Обычный</option>
+<option value="sensitive" data-ru="Чувствительный*" data-zh="敏感货*">Чувствительный*</option>
+</select></div>
+</div>
+<label class="check"><input type="checkbox" id="door"> <span data-i18n="doorLabel">Доставка до двери</span></label>
+<button onclick="calc()" data-i18n="calcBtn">Рассчитать стоимость</button>
+<div class="result" id="result">
+<div data-i18n="resultLabel">Примерная стоимость доставки:</div>
+<div class="price" id="price"></div>
+<div id="days"></div>
+<p class="note" data-i18n="resultNote">Это предварительная оценка. Точную цену подтвердим в личных сообщениях после фото товара, веса и города. Таможенное оформление и страховка обсуждаются отдельно.</p>
+<button class="copy" onclick="copyMsg()" data-i18n="copyBtn">📋 Скопировать заявку для DM</button>
+<p class="note" id="copied"></p>
+</div>
+<p class="note" data-i18n="sensitiveNote">* Чувствительные товары (косметика, техника, жидкости и т.п.) — условия уточняйте заранее.</p>
+</section>
+
+<section class="card">
+<h2 data-i18n="svcTitle">🛒 Что мы делаем</h2>
+<div class="grid">
+<div class="svc"><div class="ic">📦</div><b data-i18n="svc1t">Доставка Китай → Россия</b><p data-i18n="svc1p">Вы присылаете товар на наш склад в Китае — мы отправляем в ваш город.</p></div>
+<div class="svc"><div class="ic">🛍️</div><b data-i18n="svc2t">Выкуп Taobao / Pinduoduo</b><p data-i18n="svc2p">Пришлите ссылку или скриншот — выкупим и отправим малой посылкой.</p></div>
+<div class="svc"><div class="ic">🏭</div><b data-i18n="svc3t">Поиск поставщиков</b><p data-i18n="svc3p">Поможем найти фабрику или поставщика в Китае под ваш товар.</p></div>
+<div class="svc"><div class="ic">📸</div><b data-i18n="svc4t">Проверка и фото</b><p data-i18n="svc4p">Приёмка на складе, проверка, упаковка, фото и видео перед отправкой.</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2 data-i18n="howTitle">🔄 Как это работает</h2>
+<div class="step"><div class="num">1</div><p data-i18n="step1"><b>Напишите нам:</b> товар (фото/ссылка), вес и ваш город.</p></div>
+<div class="step"><div class="num">2</div><p data-i18n="step2"><b>Получите адрес склада</b> в Китае и точный расчёт.</p></div>
+<div class="step"><div class="num">3</div><p data-i18n="step3"><b>Отправьте товар</b> на склад и пришлите номер накладной.</p></div>
+<div class="step"><div class="num">4</div><p data-i18n="step4"><b>Мы упакуем</b> и пришлём фото/видео на подтверждение.</p></div>
+<div class="step"><div class="num">5</div><p data-i18n="step5"><b>Оплата → отправка</b> в Россию, примерно 20 дней в пути.</p></div>
+</section>
+
+<section class="warn" data-i18n="warn">
+⚠️ <b>Не принимаем:</b> дроны, электронные сигареты, порошки, лекарства, телефоны и ноутбуки, контрафакт. Продукты питания не упаковываем вместе с одеждой и обувью.
+</section>
+
+<section class="card">
+<h2 data-i18n="contactTitle">✉️ Связаться</h2>
+<p class="note" style="font-size:15px" data-i18n="contactText">Напишите: <b>товар + вес + город</b> (или ссылку Taobao/Pinduoduo) — ответим с точным расчётом.</p>
+<a class="btn" href="https://www.instagram.com/beihai949/" target="_blank" rel="noopener">Instagram: @beihai949</a>
+<a class="btn alt" href="#" id="tgBtn" onclick="alert(T[LANG].soon);return false">Telegram / WhatsApp — скоро</a>
+</section>
+
+<footer data-i18n="footer">Доставка Китай → Россия · Цены на сайте предварительные, точная стоимость подтверждается в личных сообщениях.</footer>
+</div>
+<script>
+var T={
+ru:{
+title:"Доставка Китай → Россия | Расчёт посылки",
+h1:"📦 Доставка из Китая в Россию",
+sub:"Малые посылки · Выкуп Taobao / Pinduoduo · Поиск поставщиков и фабрик",
+b1:"⏱ ~20 дней",b2:"📸 Фото упаковки",b3:"🏭 Склад в Китае",b4:"✉️ Ответ в DM",
+calcTitle:"🧮 Рассчитать посылку",cityLabel:"Город доставки",weightLabel:"Вес, кг",typeLabel:"Тип товара",
+doorLabel:"Доставка до двери",calcBtn:"Рассчитать стоимость",
+resultLabel:"Примерная стоимость доставки:",
+resultNote:"Это предварительная оценка. Точную цену подтвердим в личных сообщениях после фото товара, веса и города. Таможенное оформление и страховка обсуждаются отдельно.",
+copyBtn:"📋 Скопировать заявку для DM",
+sensitiveNote:"* Чувствительные товары (косметика, техника, жидкости и т.п.) — условия уточняйте заранее.",
+svcTitle:"🛒 Что мы делаем",
+svc1t:"Доставка Китай → Россия",svc1p:"Вы присылаете товар на наш склад в Китае — мы отправляем в ваш город.",
+svc2t:"Выкуп Taobao / Pinduoduo",svc2p:"Пришлите ссылку или скриншот — выкупим и отправим малой посылкой.",
+svc3t:"Поиск поставщиков",svc3p:"Поможем найти фабрику или поставщика в Китае под ваш товар.",
+svc4t:"Проверка и фото",svc4p:"Приёмка на складе, проверка, упаковка, фото и видео перед отправкой.",
+howTitle:"🔄 Как это работает",
+step1:"<b>Напишите нам:</b> товар (фото/ссылка), вес и ваш город.",
+step2:"<b>Получите адрес склада</b> в Китае и точный расчёт.",
+step3:"<b>Отправьте товар</b> на склад и пришлите номер накладной.",
+step4:"<b>Мы упакуем</b> и пришлём фото/видео на подтверждение.",
+step5:"<b>Оплата → отправка</b> в Россию, примерно 20 дней в пути.",
+warn:"⚠️ <b>Не принимаем:</b> дроны, электронные сигареты, порошки, лекарства, телефоны и ноутбуки, контрафакт. Продукты питания не упаковываем вместе с одеждой и обувью.",
+contactTitle:"✉️ Связаться",
+contactText:"Напишите: <b>товар + вес + город</b> (или ссылку Taobao/Pinduoduo) — ответим с точным расчётом.",
+footer:"Доставка Китай → Россия · Цены на сайте предварительные, точная стоимость подтверждается в личных сообщениях.",
+soon:"Telegram / WhatsApp: скоро добавим",tg:"Telegram / WhatsApp — скоро",
+needWeight:"Укажите вес посылки",askDM:"Уточним в DM",
+otherDays:"Для вашего города рассчитаем индивидуально — напишите нам товар, вес и город.",
+daysLabel:"Срок",kg:"кг",copied:"✅ Заявка скопирована — вставьте её в DM @beihai949",
+msgOther:function(w){return "Здравствуйте! Хочу отправить посылку из Китая. Вес: "+w+" кг, город: (укажите ваш город). Подскажите стоимость и сроки?";},
+msg:function(city,w,door,lo,hi){return "Здравствуйте! Хочу отправить посылку из Китая. Город: "+city+", вес: "+w+" кг"+(door?", доставка до двери":"")+". На сайте оценка "+lo+" – "+hi+". Подтвердите точную цену, пожалуйста.";}
+},
+zh:{
+title:"中国到俄罗斯物流 | 包裹报价查询",
+h1:"📦 中国到俄罗斯物流",
+sub:"小包裹 · 淘宝/拼多多代买 · 供应商工厂寻源",
+b1:"⏱ 约20天",b2:"📸 打包拍照",b3:"🏭 中国仓库",b4:"✉️ 私信回复",
+calcTitle:"🧮 查询包裹报价",cityLabel:"送达城市",weightLabel:"重量（公斤）",typeLabel:"货物类型",
+doorLabel:"送货上门",calcBtn:"查询报价",
+resultLabel:"预估运费：",
+resultNote:"这是预估区间。准确价格私信确认：发货物照片、重量和城市后报价。报关和保险另行确认。",
+copyBtn:"📋 复制询价信息发私信",
+sensitiveNote:"* 敏感货（化妆品、带电、液体等）请提前确认能不能寄。",
+svcTitle:"🛒 我们做什么",
+svc1t:"中国 → 俄罗斯物流",svc1p:"你把货寄到我们中国仓库，我们发到你的俄罗斯城市。",
+svc2t:"淘宝 / 拼多多代买",svc2p:"发链接或截图，我们代买后小包裹寄出。",
+svc3t:"供应商工厂寻源",svc3p:"帮你找中国工厂和供应商。",
+svc4t:"检查打包拍照",svc4p:"仓库收货、检查、打包，发货前拍照片和视频确认。",
+howTitle:"🔄 流程",
+step1:"<b>私信我们：</b>货物照片/链接、重量、你的城市。",
+step2:"<b>拿到中国仓库地址</b>和准确报价。",
+step3:"<b>把货寄到仓库</b>，把快递单号发给我们。",
+step4:"<b>我们打包</b>，拍照片视频给你确认。",
+step5:"<b>付款 → 发货</b>到俄罗斯，约20天到达。",
+warn:"⚠️ <b>不能寄：</b>无人机、电子烟、粉末、药品、手机笔记本、侵权商品。食品不能和衣服鞋子混装。",
+contactTitle:"✉️ 联系我们",
+contactText:"私信发：<b>货物 + 重量 + 城市</b>（或淘宝/拼多多链接），我们回复准确报价。",
+footer:"中国到俄罗斯物流 · 网站价格为预估，准确价格私信确认。",
+soon:"Telegram / WhatsApp：即将开通",tg:"Telegram / WhatsApp — 即将开通",
+needWeight:"请填写包裹重量",askDM:"私信确认",
+otherDays:"你的城市单独算价，请私信货物、重量和城市。",
+daysLabel:"时效",kg:"公斤",copied:"✅ 已复制，粘贴到私信发给 @beihai949",
+msgOther:function(w){return "你好！我想从中国寄包裹，重量"+w+"公斤，城市：（填你的城市），请问运费和时效？";},
+msg:function(city,w,door,lo,hi){return "你好！我想从中国寄包裹到"+city+"，重量"+w+"公斤"+(door?"，送货上门":"")+"。网站预估"+lo+" – "+hi+"，请确认准确价格。";}
+}
+};
+var LANG="ru";
+function setLang(l){
+ LANG=l;
+ document.documentElement.lang=(l==="zh"?"zh-CN":"ru");
+ document.title=T[l].title;
+ document.getElementById("btnRu").className=(l==="ru"?"on":"");
+ document.getElementById("btnZh").className=(l==="zh"?"on":"");
+ var els=document.querySelectorAll("[data-i18n]");
+ for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-i18n");if(T[l][k])els[i].innerHTML=T[l][k];}
+ var opts=document.querySelectorAll("option[data-ru]");
+ for(var j=0;j<opts.length;j++){opts[j].textContent=opts[j].getAttribute("data-"+l);}
+ document.getElementById("tgBtn").textContent=T[l].tg;
+ document.getElementById("copied").textContent="";
+ if(document.getElementById("result").style.display==="block")calc();
+ try{localStorage.setItem("logistics-lang",l);}catch(e){}
+}
+var RATES={
+ moscow:{t:[60,100,140,180],per:43,days:{ru:"≈ 20 дней",zh:"约20天"}},
+ spb:{t:[65,105,145,185],per:45,days:{ru:"≈ 22 дня",zh:"约22天"}},
+ kazan:{t:[70,110,150,190],per:47,days:{ru:"≈ 23–25 дней",zh:"约23–25天"}},
+ ekb:{t:[70,110,150,190],per:47,days:{ru:"≈ 23–25 дней",zh:"约23–25天"}},
+ nnov:{t:[70,110,150,190],per:47,days:{ru:"≈ 23–25 дней",zh:"约23–25天"}},
+ rostov:{t:[70,110,150,190],per:47,days:{ru:"≈ 23–25 дней",zh:"约23–25天"}},
+ krasnodar:{t:[70,110,150,190],per:47,days:{ru:"≈ 23–25 дней",zh:"约23–25天"}}
+};
+var RUB=12.4,lastMsg="";
+function baseCNY(r,w){if(w<=4){var i=Math.max(1,Math.ceil(w));return r.t[i-1];}return w*r.per;}
+function round100(x){return Math.round(x/100)*100;}
+function fmt(x){return x.toLocaleString("ru-RU")+" ₽";}
+function calc(){
+ var city=document.getElementById("city"),w=parseFloat(document.getElementById("weight").value);
+ var res=document.getElementById("result");
+ if(!w||w<=0){alert(T[LANG].needWeight);return;}
+ if(city.value==="other"){
+  document.getElementById("price").textContent=T[LANG].askDM;
+  document.getElementById("days").textContent=T[LANG].otherDays;
+  lastMsg=T[LANG].msgOther(w);
+  res.style.display="block";return;
+ }
+ var r=RATES[city.value],cny=baseCNY(r,w);
+ if(document.getElementById("type").value==="sensitive")cny*=1.3;
+ if(document.getElementById("door").checked)cny+=30;
+ var lo=round100(cny*RUB*0.95),hi=round100(cny*RUB*1.25);
+ if(hi<=lo)hi=lo+200;
+ var cityName=city.options[city.selectedIndex].textContent;
+ document.getElementById("price").textContent=fmt(lo)+" – "+fmt(hi);
+ document.getElementById("days").textContent=T[LANG].daysLabel+": "+r.days[LANG]+" · "+cityName+" · "+w+" "+T[LANG].kg;
+ lastMsg=T[LANG].msg(cityName,w,document.getElementById("door").checked,fmt(lo),fmt(hi));
+ res.style.display="block";
+ res.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function copyMsg(){
+ if(!lastMsg)calc();
+ function done(){document.getElementById("copied").textContent=T[LANG].copied;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastMsg).then(done,function(){fallback();});}
+ else fallback();
+ function fallback(){var t=document.createElement("textarea");t.value=lastMsg;document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(t);}
+}
+(function(){
+ var saved=null;try{saved=localStorage.getItem("logistics-lang");}catch(e){}
+ var q=(location.search.match(/[?&]lang=(ru|zh)/)||[])[1];
+ setLang(q||saved||((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"ru"));
+})();
+</script>
+</body>
+</html>
