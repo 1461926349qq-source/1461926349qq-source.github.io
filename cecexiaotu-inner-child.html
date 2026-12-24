@@ -1,0 +1,75 @@
+<!doctype html><html lang=zh><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>你的内心住着小孩还是成熟大人</title>
+<style>*{box-sizing:border-box}:root{--bg1:#f4fbf7;--bg2:#e9e4ff;--ac:#8b7fd4;--ac2:#b8e6d5;--main:#8b7fd4}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:radial-gradient(900px 600px at 85% -10%,#b8e6d555,transparent 60%),linear-gradient(165deg,var(--bg1),var(--bg2));min-height:100vh;padding:16px 14px 28px;color:#5a2a4a}
+.card{max-width:540px;margin:22px auto;background:rgba(255,255,255,.92);border-radius:26px;padding:28px;box-shadow:0 18px 50px rgba(255,107,157,.22);text-align:center}
+.card.result-mode{background:transparent;box-shadow:none;padding:0;margin-top:4px;max-width:460px}
+h1{font-size:29px;margin:10px 0;line-height:1.3}.sub{color:#888}.emoji{font-size:58px}
+button{width:100%;padding:16px;margin:9px 0;border:2px solid #f0f0f0;border-radius:16px;background:#fff;font-size:17px;cursor:pointer;text-align:left;transition:.15s}
+button:active{border-color:var(--main);background:#f3efff;transform:scale(.99)}
+.start{background:linear-gradient(90deg,var(--main),var(--ac2));color:#fff;text-align:center;font-weight:800;border:none;font-size:18px;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.bar{height:9px;background:#f0f0f0;border-radius:99px;overflow:hidden;margin:16px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--main),var(--ac2));transition:.3s}
+.small{color:#aaa;font-size:12px;margin-top:16px;line-height:1.7}
+/* ===== premium share poster ===== */
+.poster{position:relative;overflow:hidden;text-align:left;color:#5a2a4a;background:radial-gradient(520px 380px at 92% -6%,var(--ac2)66,transparent 62%),radial-gradient(420px 420px at -18% 108%,var(--ac)44,transparent 60%),linear-gradient(168deg,var(--bg1) 0%,var(--bg2) 72%);border:2px solid rgba(255,255,255,.95);border-radius:30px;padding:22px 22px 16px;box-shadow:0 26px 60px rgba(255,107,157,.26)}
+.poster:before{content:"";position:absolute;right:-86px;top:118px;width:230px;height:230px;border:1.5px solid rgba(255,107,157,.18);border-radius:50%}
+.poster:after{content:"";position:absolute;right:-46px;top:158px;width:150px;height:150px;border:1px dashed rgba(255,107,157,.24);border-radius:50%}
+.p-in{position:relative;z-index:1}
+.p-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.22em;color:rgba(90,42,74,.68)}
+.p-brand{background:rgba(255,255,255,.75);border:1px solid var(--ac);color:var(--ac);border-radius:99px;padding:5px 12px 5px 14px;font-weight:700}
+.p-head{display:flex;align-items:center;gap:14px;margin-top:18px}
+.glyph{flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:'Songti SC','STSong','Noto Serif CJK SC',serif;font-size:25px;font-weight:900;color:#fff;background:linear-gradient(145deg,var(--ac2),var(--ac));box-shadow:0 8px 20px rgba(255,107,157,.32),inset 0 0 0 3px rgba(255,255,255,.55)}
+.p-eyebrow{font-size:13px;letter-spacing:.18em;color:var(--ac);font-weight:700;line-height:1.6}
+.p-eyebrow span{display:block;color:rgba(90,42,74,.58);letter-spacing:.08em;font-weight:400}
+.r-name{font-family:'Songti SC','STSong','Noto Serif CJK SC',serif;font-size:56px;line-height:1.12;font-weight:900;letter-spacing:.05em;margin:16px 0 10px;background:linear-gradient(92deg,#c2185b 12%,var(--ac) 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.r-name.long{font-size:40px}
+.r-tag{display:inline-block;padding:7px 15px;border-radius:99px;border:1.5px solid var(--ac);color:var(--ac);font-size:14px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.72)}
+.r-desc{margin:15px 0 0;font-size:15.5px;line-height:1.82;color:rgba(90,42,74,.88)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.78);border:1px solid var(--ac2);color:#c2185b}
+.chip:before{content:"✦ ";color:var(--ac)}
+.sec{display:flex;align-items:center;gap:10px;margin:19px 0 10px;font-size:12.5px;letter-spacing:.24em;color:var(--ac);font-weight:800}
+.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.38),transparent)}
+.brow{display:grid;grid-template-columns:108px 1fr 42px;align-items:center;gap:10px;margin:8px 0;font-size:13.5px;color:rgba(90,42,74,.68)}
+.brow.win{color:#c2185b;font-weight:900}
+.track{height:8px;border-radius:99px;background:rgba(194,24,91,.12);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac2),var(--ac))}
+.brow .pct{text-align:right;font-variant-numeric:tabular-nums}
+.notes{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
+.note{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.9);border-left:3px solid var(--ac);border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.7;color:rgba(90,42,74,.88)}
+.note b{color:var(--ac);letter-spacing:.08em}
+.p-foot{display:flex;justify-content:space-between;align-items:center;margin-top:17px;padding-top:13px;border-top:1px dashed var(--ac2);font-size:12px;letter-spacing:.14em;color:rgba(90,42,74,.62)}
+.p-foot b{color:var(--ac);letter-spacing:.2em}
+.again{margin-top:14px;background:rgba(255,255,255,.88);border:1.5px solid var(--ac);color:var(--ac);text-align:center;font-weight:800;backdrop-filter:blur(6px)}
+.shot-hint{color:rgba(90,42,74,.66);font-size:12.5px;margin-top:10px;letter-spacing:.06em}
+.glyph{display:block;text-align:center;line-height:56px}
+.brow{display:flex}.brow>div:first-child{width:108px;flex:none}.track{flex:1}.brow .pct{width:42px;flex:none}
+.notes{display:block}.note{margin-top:9px}
+button{-webkit-tap-highlight-color:transparent}
+</style></head><body><div class=card id=app><div class=emoji>🧸</div><h1>你的内心住着小孩还是成熟大人</h1><p class=sub>20题测出你的内心年龄状态</p><button class=start onclick="start()">开始测试</button><p class=small>仅供娱乐 · 20道题 · 约2分钟出结果<br>凭第一感觉选，结果更准</p><noscript><p class=small>当前打开方式不支持测试，请复制链接到浏览器打开</p></noscript></div><script>
+var Q=[["周末醒来第一件事你想", [["赖床刷搞笑视频", [2, 1, 0, 0]], ["规划今天要完成的事", [1, 0, 0, 2]], ["抱着玩偶发会儿呆", [0, 2, 1, 0]], ["起来做早餐收拾房间", [0, 0, 2, 1]]]], ["看到路边有卖棉花糖你会", [["看看就好不太吃甜", [0, 0, 2, 1]], ["立刻买一个", [2, 1, 0, 0]], ["想想热量还是算了", [1, 0, 0, 2]], ["拍照发朋友圈再买", [0, 2, 1, 0]]]], ["朋友哭了找你倾诉你会", [["陪她一起哭一起骂", [2, 1, 0, 0]], ["直接给她解决方案", [1, 0, 0, 2]], ["抱抱她请她喝奶茶", [0, 2, 1, 0]], ["冷静帮她分析问题", [0, 0, 2, 1]]]], ["你的包包里常备", [["电脑和记事本", [1, 0, 0, 2]], ["小零食和贴纸", [2, 1, 0, 0]], ["纸巾充电宝很齐全", [0, 0, 2, 1]], ["唇膏和可爱挂件", [0, 2, 1, 0]]]], ["选一种天气代表你", [["秋日暖阳很安稳", [0, 0, 2, 1]], ["冬日清晨很清醒", [1, 0, 0, 2]], ["春日微风很舒服", [0, 2, 1, 0]], ["晴空万里大太阳", [2, 1, 0, 0]]]], ["被老板/老师批评时你会", [["表面点头心里难过", [0, 2, 1, 0]], ["分析问题出在哪", [1, 0, 0, 2]], ["委屈得想哭", [2, 1, 0, 0]], ["冷静接受下次改", [0, 0, 2, 1]]]], ["你更喜欢哪种礼物", [["毛绒玩具和盲盒", [2, 1, 0, 0]], ["一本书或一节课", [1, 0, 0, 2]], ["实用的家居好物", [0, 0, 2, 1]], ["香水口红小裙子", [0, 2, 1, 0]]]], ["旅行时你更爱", [["打卡网红小店拍照", [0, 2, 1, 0]], ["提前做攻略高效打卡", [1, 0, 0, 2]], ["慢慢逛老街看风景", [0, 0, 2, 1]], ["游乐园疯玩一整天", [2, 1, 0, 0]]]], ["你的手机壁纸是", [["自拍或爱豆照片", [0, 2, 1, 0]], ["简约纯色或日程表", [1, 0, 0, 2]], ["风景或治愈插画", [0, 0, 2, 1]], ["卡通动漫人物", [2, 1, 0, 0]]]], ["遇到喜欢的人你会", [["看清人品再决定", [1, 0, 0, 2]], ["藏不住天天想见他", [2, 1, 0, 0]], ["慢慢了解再靠近", [0, 0, 2, 1]], ["偷偷关注制造偶遇", [0, 2, 1, 0]]]], ["选一种饮品", [["杨枝甘露", [0, 2, 1, 0]], ["热拿铁", [0, 0, 2, 1]], ["草莓牛奶加珍珠", [2, 1, 0, 0]], ["冰美式不加糖", [1, 0, 0, 2]]]], ["你的房间风格偏向", [["温馨整洁有绿植", [0, 0, 2, 1]], ["玩偶贴纸满满当当", [2, 1, 0, 0]], ["简洁高级有条理", [1, 0, 0, 2]], ["粉粉嫩嫩少女心", [0, 2, 1, 0]]]], ["攒到一笔钱你先想", [["买一直想要的玩具手办", [2, 1, 0, 0]], ["投资自己学新技能", [1, 0, 0, 2]], ["存起来以备不时之需", [0, 0, 2, 1]], ["买裙子包包犒劳自己", [0, 2, 1, 0]]]], ["朋友说你最像", [["甜甜的少女", [0, 2, 1, 0]], ["靠谱大姐姐", [0, 0, 2, 1]], ["开心果小朋友", [2, 1, 0, 0]], ["人间清醒大女主", [1, 0, 0, 2]]]], ["生气的时候你会", [["生闷气等别人哄", [0, 2, 1, 0]], ["来得快去得也快", [2, 1, 0, 0]], ["自己消化不吵闹", [0, 0, 2, 1]], ["冷静讲道理说清楚", [1, 0, 0, 2]]]], ["选一个包包颜色", [["樱花粉", [0, 2, 1, 0]], ["奶黄色", [2, 1, 0, 0]], ["黑色", [1, 0, 0, 2]], ["奶白色", [0, 0, 2, 1]]]], ["你的人生信条更像", [["开心最重要", [2, 1, 0, 0]], ["被爱和爱人都重要", [0, 2, 1, 0]], ["安稳幸福就好", [0, 0, 2, 1]], ["我的人生我做主", [1, 0, 0, 2]]]], ["看到小动物你会", [["微笑着看看拍照", [0, 0, 2, 1]], ["看看就好保持距离", [1, 0, 0, 2]], ["心都化了想抱抱", [0, 2, 1, 0]], ["冲过去逗它玩", [2, 1, 0, 0]]]], ["你的作息更接近", [["自律作息很严格", [1, 0, 0, 2]], ["规律早睡早起", [0, 0, 2, 1]], ["熬夜玩到不想睡", [2, 1, 0, 0]], ["追剧到深夜", [0, 2, 1, 0]]]], ["十年后你希望自己", [["永远年轻有活力", [2, 1, 0, 0]], ["被爱包围很幸福", [0, 2, 1, 0]], ["事业有成很通透", [1, 0, 0, 2]], ["小家温馨很美满", [0, 0, 2, 1]]]]];var R=[["纯真小孩", "快乐至上小朋友", "你的内心住着一个没长大的小孩：开心就笑、难过就说，喜欢什么都写在脸上。你对世界还有好奇心，一杯奶茶、一朵云都能让你快乐半天。别急着长大，你的纯真正是很多人弄丢的东西。", "纯真、快乐、好奇心", "偶尔也要学着保护自己，不是所有人都值得你的真心。"], ["童心少女", "半熟少女派", "你的内心住着一个半熟少女：白天像大人一样处理事情，晚上抱着玩偶追剧吃零食。你懂事但不世故，成熟里还留着少女的柔软。这种刚刚好的状态，最招人喜欢。", "柔软、懂事、少女心", "累的时候允许自己撒个娇，不用一直坚强。"], ["温柔大人", "可靠大姐姐", "你的内心住着一个温柔大人：情绪稳定、做事靠谱，朋友有事第一个想到你。你早就学会了自己消化情绪、自己解决问题。你的成熟不是冷漠，是温柔又有力量。", "稳定、靠谱、有力量", "照顾所有人的同时，记得也照顾一下自己。"], ["清醒大女主", "人间清醒派", "你的内心住着一个清醒大女主：看得透、想得开，不内耗、不纠结。你的人生自己做主，爱情事业都不将就。你的清醒让你少走很多弯路，活得又飒又自在。", "清醒、独立、不内耗", "清醒很好，偶尔感性一下，生活会更甜。"]];var i=0,s=[0,0,0,0];var app=document.getElementById('app');
+function home(){app.className='card';app.innerHTML='<div class=emoji>🧸</div><h1>你的内心住着小孩还是成熟大人</h1><p class=sub>20题测出你的内心年龄状态</p><button class=start onclick="start()">开始测试</button><p class=small>仅供娱乐 · 20道题 · 约2分钟出结果<br>凭第一感觉选，结果更准</p>';}
+function start(){i=0;s=[0,0,0,0];show();}
+function show(){app.className='card';if(i>=Q.length){done();return;}var h='<div class=bar><i style="width:'+(i/Q.length*100)+'%"></i></div><p class=sub>第 '+(i+1)+' / '+Q.length+' 题</p><h1 style="font-size:22px">'+Q[i][0]+'</h1>';for(var j=0;j<Q[i][1].length;j++){h+='<button onclick="pick('+j+')">'+Q[i][1][j][0]+'</button>';}app.innerHTML=h;}
+function pick(j){var w=Q[i][1][j][1];for(var k=0;k<4;k++){s[k]+=w[k];}i++;show();}
+function done(){var order=[0,1,2,3];order.sort(function(a,b){return s[b]-s[a];});var k=order[0],r=R[k],r2=R[order[1]];var total=0;for(var t=0;t<4;t++){total+=s[t];}if(!total){total=1;}
+var bars='';for(var j=0;j<R.length;j++){var pct=Math.round(s[j]/total*100);bars+='<div class="brow'+(j===k?' win':'')+'"><div>'+R[j][0]+'</div><div class=track><div class=fill style="width:'+pct+'%"></div></div><div class=pct>'+pct+'%</div></div>';}
+var parts=r[3].split('、');var chips='';for(var c=0;c<parts.length;c++){chips+='<span class=chip>'+parts[c]+'</span>';}
+app.className='card result-mode';
+app.innerHTML='<div class=poster><div class=p-in>'
++'<div class=p-top><span class=p-brand>测测小兔</span><span>仅供娱乐</span></div>'
++'<div class=p-head><div class=glyph>心</div><div class=p-eyebrow>你的内心住着小孩还是成熟大人<span>20道题 · 我的结果揭晓</span></div></div>'
++'<div class="r-name'+(r[0].length>5?' long':'')+'">'+r[0]+'</div>'
++'<span class=r-tag>'+r[1]+'</span>'
++'<p class=r-desc>'+r[2]+'</p>'
++'<div class=chips>'+chips+'</div>'
++'<div class=sec>你的倾向分布</div>'+bars
++'<div class=notes>'
++'<div class=note><b>隐藏面 · </b>你还有一点「'+r2[0]+'」的特质，关键时刻会冒出来。</div>'
++'<div class=note><b>小建议 · </b>'+r[4]+'</div>'
++'</div>'
++'<div class=p-foot><b>测测小兔</b><span>截图分享 · 看看朋友测出什么</span></div>'
++'</div></div>'
++'<button class=again onclick="start()">再测一次</button>'
++'<p class=shot-hint>把上面整张卡截图保存，就可以发小红书 / 朋友圈</p>';}
+home();
+</script></body></html>
