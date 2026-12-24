@@ -233,10 +233,15 @@ function calc(){
   lastMsg=T[LANG].msgOther(w);
   res.style.display="block";return;
  }
- var r=RATES[city.value],cny=baseCNY(r,w);
- if(document.getElementById("type").value==="sensitive")cny*=1.3;
- if(document.getElementById("door").checked)cny+=30;
- var lo=round100(cny*RUB*0.95),hi=round100(cny*RUB*1.25);
+ var r=RATES[city.value];
+ // Selling price range (CNY): cost is never shown.
+ // 1-4kg: cost+40 .. cost+60 per parcel. 5kg+: (per-kg cost+12) .. (+15) per kg.
+ var loCNY,hiCNY;
+ if(w<=4){var base=baseCNY(r,w);loCNY=base+40;hiCNY=base+60;}
+ else{loCNY=w*(r.per+12);hiCNY=w*(r.per+15);}
+ if(document.getElementById("type").value==="sensitive"){loCNY*=1.3;hiCNY*=1.3;}
+ if(document.getElementById("door").checked){loCNY+=30;hiCNY+=30;}
+ var lo=round100(loCNY*RUB),hi=round100(hiCNY*RUB);
  if(hi<=lo)hi=lo+200;
  var cityName=city.options[city.selectedIndex].textContent;
  document.getElementById("price").textContent=fmt(lo)+" – "+fmt(hi);
