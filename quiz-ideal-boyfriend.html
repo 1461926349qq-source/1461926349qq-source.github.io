@@ -1,0 +1,75 @@
+<!doctype html><html lang=zh><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>你的理想型男友是哪种类型</title>
+<style>*{box-sizing:border-box}:root{--bg1:#f6f0ff;--bg2:#e6d9ff;--ac:#7c5cff;--ac2:#b79cff;--main:#7c5cff}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:radial-gradient(900px 600px at 85% -10%,#b79cff55,transparent 60%),linear-gradient(165deg,var(--bg1),var(--bg2));min-height:100vh;padding:16px 14px 28px;color:#3b2a63}
+.card{max-width:540px;margin:22px auto;background:rgba(255,255,255,.92);border-radius:26px;padding:28px;box-shadow:0 18px 50px rgba(124,92,255,.22);text-align:center}
+.card.result-mode{background:transparent;box-shadow:none;padding:0;margin-top:4px;max-width:460px}
+h1{font-size:29px;margin:10px 0;line-height:1.3}.sub{color:#888}.emoji{font-size:58px}
+button{width:100%;padding:16px;margin:9px 0;border:2px solid #f0f0f0;border-radius:16px;background:#fff;font-size:17px;cursor:pointer;text-align:left;transition:.15s}
+button:active{border-color:var(--main);background:#f3efff;transform:scale(.99)}
+.start{background:linear-gradient(90deg,var(--main),var(--ac2));color:#fff;text-align:center;font-weight:800;border:none;font-size:18px;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.bar{height:9px;background:#f0f0f0;border-radius:99px;overflow:hidden;margin:16px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--main),var(--ac2));transition:.3s}
+.small{color:#aaa;font-size:12px;margin-top:16px;line-height:1.7}
+/* ===== premium share poster ===== */
+.poster{position:relative;overflow:hidden;text-align:left;color:#3b2a63;background:radial-gradient(520px 380px at 92% -6%,var(--ac2)66,transparent 62%),radial-gradient(420px 420px at -18% 108%,var(--ac)44,transparent 60%),linear-gradient(168deg,var(--bg1) 0%,var(--bg2) 72%);border:2px solid rgba(255,255,255,.95);border-radius:30px;padding:22px 22px 16px;box-shadow:0 26px 60px rgba(124,92,255,.26)}
+.poster:before{content:"";position:absolute;right:-86px;top:118px;width:230px;height:230px;border:1.5px solid rgba(124,92,255,.18);border-radius:50%}
+.poster:after{content:"";position:absolute;right:-46px;top:158px;width:150px;height:150px;border:1px dashed rgba(124,92,255,.24);border-radius:50%}
+.p-in{position:relative;z-index:1}
+.p-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.22em;color:rgba(59,42,99,.68)}
+.p-brand{background:rgba(255,255,255,.75);border:1px solid var(--ac);color:var(--ac);border-radius:99px;padding:5px 12px 5px 14px;font-weight:700}
+.p-head{display:flex;align-items:center;gap:14px;margin-top:18px}
+.glyph{flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:'Songti SC','STSong','Noto Serif CJK SC',serif;font-size:25px;font-weight:900;color:#fff;background:linear-gradient(145deg,var(--ac2),var(--ac));box-shadow:0 8px 20px rgba(124,92,255,.32),inset 0 0 0 3px rgba(255,255,255,.55)}
+.p-eyebrow{font-size:13px;letter-spacing:.18em;color:var(--ac);font-weight:700;line-height:1.6}
+.p-eyebrow span{display:block;color:rgba(59,42,99,.58);letter-spacing:.08em;font-weight:400}
+.r-name{font-family:'Songti SC','STSong','Noto Serif CJK SC',serif;font-size:56px;line-height:1.12;font-weight:900;letter-spacing:.05em;margin:16px 0 10px;background:linear-gradient(92deg,#4a2f8f 12%,var(--ac) 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.r-name.long{font-size:40px}
+.r-tag{display:inline-block;padding:7px 15px;border-radius:99px;border:1.5px solid var(--ac);color:var(--ac);font-size:14px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.72)}
+.r-desc{margin:15px 0 0;font-size:15.5px;line-height:1.82;color:rgba(59,42,99,.88)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.78);border:1px solid var(--ac2);color:#4a2f8f}
+.chip:before{content:"✦ ";color:var(--ac)}
+.sec{display:flex;align-items:center;gap:10px;margin:19px 0 10px;font-size:12.5px;letter-spacing:.24em;color:var(--ac);font-weight:800}
+.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.38),transparent)}
+.brow{display:grid;grid-template-columns:108px 1fr 42px;align-items:center;gap:10px;margin:8px 0;font-size:13.5px;color:rgba(59,42,99,.68)}
+.brow.win{color:#4a2f8f;font-weight:900}
+.track{height:8px;border-radius:99px;background:rgba(74,47,143,.12);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac2),var(--ac))}
+.brow .pct{text-align:right;font-variant-numeric:tabular-nums}
+.notes{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
+.note{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.9);border-left:3px solid var(--ac);border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.7;color:rgba(59,42,99,.88)}
+.note b{color:var(--ac);letter-spacing:.08em}
+.p-foot{display:flex;justify-content:space-between;align-items:center;margin-top:17px;padding-top:13px;border-top:1px dashed var(--ac2);font-size:12px;letter-spacing:.14em;color:rgba(59,42,99,.62)}
+.p-foot b{color:var(--ac);letter-spacing:.2em}
+.again{margin-top:14px;background:rgba(255,255,255,.88);border:1.5px solid var(--ac);color:var(--ac);text-align:center;font-weight:800;backdrop-filter:blur(6px)}
+.shot-hint{color:rgba(59,42,99,.66);font-size:12.5px;margin-top:10px;letter-spacing:.06em}
+.glyph{display:block;text-align:center;line-height:56px}
+.brow{display:flex}.brow>div:first-child{width:108px;flex:none}.track{flex:1}.brow .pct{width:42px;flex:none}
+.notes{display:block}.note{margin-top:9px}
+button{-webkit-tap-highlight-color:transparent}
+</style></head><body><div class=card id=app><div class=emoji>💜</div><h1>你的理想型男友是哪种类型</h1><p class=sub>20题测出哪种男友人设最戳你</p><button class=start onclick="start()">开始测试</button><p class=small>仅供娱乐 · 20道题 · 约2分钟出结果<br>凭第一感觉选，结果更准</p><noscript><p class=small>当前打开方式不支持测试，请复制链接到浏览器打开</p></noscript></div><script>
+var Q=[["第一次见面，他哪种样子最让你心跳加速", [["温柔地帮你拉开椅子", [2, 1, 0, 0]], ["安静看书侧脸好看", [0, 0, 2, 1]], ["眼睛亮亮地盯着你看", [1, 0, 0, 2]], ["笑着挥手跑过来", [0, 2, 1, 0]]]], ["你心情不好时，希望他怎么做", [["安静陪着递杯热水", [2, 1, 0, 0]], ["拉你出去吃好吃的散心", [0, 2, 1, 0]], ["抱抱你说别难过有我在", [1, 0, 0, 2]], ["帮你理清问题出在哪", [0, 0, 2, 1]]]], ["周末约会你最想去哪", [["公园骑行打羽毛球", [0, 2, 1, 0]], ["书店和安静的咖啡馆", [2, 1, 0, 0]], ["宅家一起看剧吃零食", [1, 0, 0, 2]], ["博物馆和独立影展", [0, 0, 2, 1]]]], ["他发消息的风格你最喜欢", [["细心报备行程", [2, 1, 0, 0]], ["分享好玩的日常", [0, 2, 1, 0]], ["言简意赅但句句重要", [0, 0, 2, 1]], ["秒回加一堆可爱表情", [1, 0, 0, 2]]]], ["选一种他的穿搭风格", [["卫衣运动鞋清爽", [0, 2, 1, 0]], ["软乎乎的奶油色毛衣", [1, 0, 0, 2]], ["干净衬衫针织衫", [2, 1, 0, 0]], ["黑白灰简约高级", [0, 0, 2, 1]]]], ["吵架时你希望他", [["理性复盘对错", [0, 0, 2, 1]], ["立刻认错抱抱求和", [1, 0, 0, 2]], ["逗你笑把气消掉", [0, 2, 1, 0]], ["先冷静再温柔沟通", [2, 1, 0, 0]]]], ["他哪种小举动最戳你", [["睡前发语音说晚安", [1, 0, 0, 2]], ["大方牵你的手过马路", [0, 2, 1, 0]], ["只对你话变多", [0, 0, 2, 1]], ["记得你不吃香菜", [2, 1, 0, 0]]]], ["一起旅行时你希望他负责", [["做好攻略照顾周到", [2, 1, 0, 0]], ["带你玩遍刺激项目", [0, 2, 1, 0]], ["全程黏着你拍照", [1, 0, 0, 2]], ["规划路线避开人潮", [0, 0, 2, 1]]]], ["你最受不了哪种男生", [["闷葫芦没活力", [0, 2, 1, 0]], ["忽冷忽热不回消息", [1, 0, 0, 2]], ["幼稚没主见", [0, 0, 2, 1]], ["粗心大意不体贴", [2, 1, 0, 0]]]], ["他送礼物你最期待", [["一起去体验的门票", [0, 2, 1, 0]], ["亲手写的小卡片", [2, 1, 0, 0]], ["他亲手做的小手工", [1, 0, 0, 2]], ["小众有品味的物件", [0, 0, 2, 1]]]], ["在朋友面前你希望他", [["大方介绍你给大家", [0, 2, 1, 0]], ["体贴地照顾你", [2, 1, 0, 0]], ["低调但眼神都在你身上", [0, 0, 2, 1]], ["黏在你身边寸步不离", [1, 0, 0, 2]]]], ["你理想的相处节奏是", [["热热闹闹天天见", [0, 2, 1, 0]], ["细水长流慢慢来", [2, 1, 0, 0]], ["每天都要黏在一起", [1, 0, 0, 2]], ["各自忙碌彼此信任", [0, 0, 2, 1]]]], ["他哪种才华最吸引你", [["唱歌好听会撒娇", [1, 0, 0, 2]], ["运动好体力棒", [0, 2, 1, 0]], ["知识渊博聊得来", [0, 0, 2, 1]], ["会做饭会照顾人", [2, 1, 0, 0]]]], ["生病时你希望他", [["查好注意事项提醒你", [0, 0, 2, 1]], ["逗你开心转移注意力", [0, 2, 1, 0]], ["买药熬粥守在床边", [2, 1, 0, 0]], ["一直陪聊不让你孤单", [1, 0, 0, 2]]]], ["选一个约会场景", [["深夜聊人生理想", [0, 0, 2, 1]], ["窝在沙发拼乐高", [1, 0, 0, 2]], ["图书馆对面而坐", [2, 1, 0, 0]], ["海边奔跑看日落", [0, 2, 1, 0]]]], ["他吃醋的样子你觉得", [["委屈巴巴要抱抱", [1, 0, 0, 2]], ["直接说出来很坦荡", [0, 2, 1, 0]], ["默默吃醋更可爱", [2, 1, 0, 0]], ["表面淡定眼神出卖他", [0, 0, 2, 1]]]], ["你希望他对未来的规划", [["目标清晰执行力强", [0, 0, 2, 1]], ["把你写进所有计划里", [1, 0, 0, 2]], ["敢闯敢拼有冲劲", [0, 2, 1, 0]], ["稳定踏实一步步来", [2, 1, 0, 0]]]], ["他的声音你最喜欢哪种", [["明亮爽朗有活力", [0, 2, 1, 0]], ["温柔低沉很安心", [2, 1, 0, 0]], ["清冷干净很高级", [0, 0, 2, 1]], ["软软的少年音", [1, 0, 0, 2]]]], ["一起过纪念日你想要", [["亲手做一桌菜", [2, 1, 0, 0]], ["去游乐园疯玩一天", [0, 2, 1, 0]], ["看一场小众演出", [0, 0, 2, 1]], ["在家布置小惊喜", [1, 0, 0, 2]]]], ["一句话总结你的心动标准", [["被快乐感染", [0, 2, 1, 0]], ["被全心依赖", [1, 0, 0, 2]], ["被温柔以待", [2, 1, 0, 0]], ["被灵魂吸引", [0, 0, 2, 1]]]]];var R=[["温柔学长型", "被照顾的感觉最心动", "你最吃温柔学长这一款：说话轻声细语、记得你的小习惯，下雨天会带伞、你难过时会安静陪着。你要的不是轰轰烈烈，而是被稳稳放在心上。和他在一起，你不用逞强，可以安心做个小女孩。", "温柔、体贴、有安全感", "别只等他主动，偶尔也给他一个明确的回应，温柔的人更需要被肯定。"], ["阳光运动型", "笑起来有太阳的味道", "你最心动的是阳光运动型：爱笑、爱动、能量满满，周末带你去爬山打球、吃遍大街小巷。和他在一起永远不无聊，你的坏心情会被他的笑声一下子冲散。你喜欢的是热烈又明亮的陪伴。", "阳光、活力、感染力", "他的精力很旺盛，提前说好你的休息节奏，玩得开心也不累。"], ["清冷高智型", "越难懂越想靠近", "你最被清冷高智型吸引：话不多但句句在点上，逻辑清晰、见识广，表面疏离、只对你破例。你享受那种慢慢解锁一个人的感觉，他的反差感就是你最大的心动点。", "清冷、聪明、有反差感", "他表达感情比较含蓄，看行动别只听情话，你会发现他的偏爱都藏在细节里。"], ["奶狗粘人型", "被需要也是一种甜", "你最招架不住奶狗粘人型：眼睛亮亮地看着你、消息秒回、走哪都想跟着你，撒娇起来毫无抵抗力。你喜欢被需要、被依赖的感觉，在他面前你既是被宠的，也是被崇拜的。", "粘人、真诚、情绪价值拉满", "给他足够的安全感，他会把全世界最好的温柔都给你；也要留一点各自的空间。"]];var i=0,s=[0,0,0,0];var app=document.getElementById('app');
+function home(){app.className='card';app.innerHTML='<div class=emoji>💜</div><h1>你的理想型男友是哪种类型</h1><p class=sub>20题测出哪种男友人设最戳你</p><button class=start onclick="start()">开始测试</button><p class=small>仅供娱乐 · 20道题 · 约2分钟出结果<br>凭第一感觉选，结果更准</p>';}
+function start(){i=0;s=[0,0,0,0];show();}
+function show(){app.className='card';if(i>=Q.length){done();return;}var h='<div class=bar><i style="width:'+(i/Q.length*100)+'%"></i></div><p class=sub>第 '+(i+1)+' / '+Q.length+' 题</p><h1 style="font-size:22px">'+Q[i][0]+'</h1>';for(var j=0;j<Q[i][1].length;j++){h+='<button onclick="pick('+j+')">'+Q[i][1][j][0]+'</button>';}app.innerHTML=h;}
+function pick(j){var w=Q[i][1][j][1];for(var k=0;k<4;k++){s[k]+=w[k];}i++;show();}
+function done(){var order=[0,1,2,3];order.sort(function(a,b){return s[b]-s[a];});var k=order[0],r=R[k],r2=R[order[1]];var total=0;for(var t=0;t<4;t++){total+=s[t];}if(!total){total=1;}
+var bars='';for(var j=0;j<R.length;j++){var pct=Math.round(s[j]/total*100);bars+='<div class="brow'+(j===k?' win':'')+'"><div>'+R[j][0]+'</div><div class=track><div class=fill style="width:'+pct+'%"></div></div><div class=pct>'+pct+'%</div></div>';}
+var parts=r[3].split('、');var chips='';for(var c=0;c<parts.length;c++){chips+='<span class=chip>'+parts[c]+'</span>';}
+app.className='card result-mode';
+app.innerHTML='<div class=poster><div class=p-in>'
++'<div class=p-top><span class=p-brand>测测小兔</span><span>仅供娱乐</span></div>'
++'<div class=p-head><div class=glyph>心</div><div class=p-eyebrow>你的理想型男友是哪种类型<span>20道题 · 我的结果揭晓</span></div></div>'
++'<div class="r-name'+(r[0].length>5?' long':'')+'">'+r[0]+'</div>'
++'<span class=r-tag>'+r[1]+'</span>'
++'<p class=r-desc>'+r[2]+'</p>'
++'<div class=chips>'+chips+'</div>'
++'<div class=sec>你的倾向分布</div>'+bars
++'<div class=notes>'
++'<div class=note><b>隐藏面 · </b>你还有一点「'+r2[0]+'」的特质，关键时刻会冒出来。</div>'
++'<div class=note><b>小建议 · </b>'+r[4]+'</div>'
++'</div>'
++'<div class=p-foot><b>测测小兔</b><span>截图分享 · 看看朋友测出什么</span></div>'
++'</div></div>'
++'<button class=again onclick="start()">再测一次</button>'
++'<p class=shot-hint>把上面整张卡截图保存，就可以发小红书 / 朋友圈</p>';}
+home();
+</script></body></html>
