@@ -1,0 +1,75 @@
+<!doctype html><html lang=zh><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>测你的灵魂真实年龄</title>
+<style>*{box-sizing:border-box}:root{--bg1:#fff5f7;--bg2:#ffe0ec;--ac:#e64980;--ac2:#ff8fab;--main:#e64980}
+body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:radial-gradient(900px 600px at 85% -10%,#ff8fab55,transparent 60%),linear-gradient(165deg,var(--bg1),var(--bg2));min-height:100vh;padding:16px 14px 28px;color:#55203a}
+.card{max-width:540px;margin:22px auto;background:rgba(255,255,255,.92);border-radius:26px;padding:28px;box-shadow:0 18px 50px rgba(214,51,108,.20);text-align:center}
+.card.result-mode{background:transparent;box-shadow:none;padding:0;margin-top:4px;max-width:460px}
+h1{font-size:29px;margin:10px 0;line-height:1.3}.sub{color:#888}.emoji{font-size:58px}
+button{width:100%;padding:16px;margin:9px 0;border:2px solid #f0f0f0;border-radius:16px;background:#fff;font-size:17px;cursor:pointer;text-align:left;transition:.15s}
+button:active{border-color:var(--main);background:#fff0f5;transform:scale(.99)}
+.start{background:linear-gradient(90deg,var(--main),var(--ac2));color:#fff;text-align:center;font-weight:800;border:none;font-size:18px;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.bar{height:9px;background:#f0f0f0;border-radius:99px;overflow:hidden;margin:16px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--main),var(--ac2));transition:.3s}
+.small{color:#aaa;font-size:12px;margin-top:16px;line-height:1.7}
+/* ===== premium share poster ===== */
+.poster{position:relative;overflow:hidden;text-align:left;color:#55203a;background:radial-gradient(520px 380px at 92% -6%,var(--ac2)66,transparent 62%),radial-gradient(420px 420px at -18% 108%,var(--ac)44,transparent 60%),linear-gradient(168deg,var(--bg1) 0%,var(--bg2) 72%);border:2px solid rgba(255,255,255,.95);border-radius:30px;padding:22px 22px 16px;box-shadow:0 26px 60px rgba(214,51,108,.24)}
+.poster:before{content:"";position:absolute;right:-86px;top:118px;width:230px;height:230px;border:1.5px solid rgba(214,51,108,.16);border-radius:50%}
+.poster:after{content:"";position:absolute;right:-46px;top:158px;width:150px;height:150px;border:1px dashed rgba(214,51,108,.20);border-radius:50%}
+.p-in{position:relative;z-index:1}
+.p-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.22em;color:rgba(85,32,58,.68)}
+.p-brand{background:rgba(255,255,255,.75);border:1px solid var(--ac);color:var(--ac);border-radius:99px;padding:5px 12px 5px 14px;font-weight:700}
+.p-head{display:flex;align-items:center;gap:14px;margin-top:18px}
+.glyph{flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:'Songti SC','STSong','Noto Serif CJK SC',serif;font-size:25px;font-weight:900;color:#fff;background:linear-gradient(145deg,var(--ac2),var(--ac));box-shadow:0 8px 20px rgba(214,51,108,.30),inset 0 0 0 3px rgba(255,255,255,.55)}
+.p-eyebrow{font-size:13px;letter-spacing:.18em;color:var(--ac);font-weight:700;line-height:1.6}
+.p-eyebrow span{display:block;color:rgba(85,32,58,.58);letter-spacing:.08em;font-weight:400}
+.r-name{font-family:'Songti SC','STSong','Noto Serif CJK SC',serif;font-size:56px;line-height:1.12;font-weight:900;letter-spacing:.05em;margin:16px 0 10px;background:linear-gradient(92deg,#7a2347 12%,var(--ac) 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.r-name.long{font-size:40px}
+.r-tag{display:inline-block;padding:7px 15px;border-radius:99px;border:1.5px solid var(--ac);color:var(--ac);font-size:14px;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.72)}
+.r-desc{margin:15px 0 0;font-size:15.5px;line-height:1.82;color:rgba(85,32,58,.88)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.78);border:1px solid var(--ac2);color:#7a2347}
+.chip:before{content:"✦ ";color:var(--ac)}
+.sec{display:flex;align-items:center;gap:10px;margin:19px 0 10px;font-size:12.5px;letter-spacing:.24em;color:var(--ac);font-weight:800}
+.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ac2),transparent)}
+.brow{display:grid;grid-template-columns:108px 1fr 42px;align-items:center;gap:10px;margin:8px 0;font-size:13.5px;color:rgba(85,32,58,.68)}
+.brow.win{color:#7a2347;font-weight:900}
+.track{height:8px;border-radius:99px;background:rgba(122,35,71,.12);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac2),var(--ac))}
+.brow .pct{text-align:right;font-variant-numeric:tabular-nums}
+.notes{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
+.note{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.9);border-left:3px solid var(--ac);border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.7;color:rgba(85,32,58,.88)}
+.note b{color:var(--ac);letter-spacing:.08em}
+.p-foot{display:flex;justify-content:space-between;align-items:center;margin-top:17px;padding-top:13px;border-top:1px dashed var(--ac2);font-size:12px;letter-spacing:.14em;color:rgba(85,32,58,.62)}
+.p-foot b{color:var(--ac);letter-spacing:.2em}
+.again{margin-top:14px;background:rgba(255,255,255,.88);border:1.5px solid var(--ac);color:var(--ac);text-align:center;font-weight:800;backdrop-filter:blur(6px)}
+.shot-hint{color:rgba(85,32,58,.66);font-size:12.5px;margin-top:10px;letter-spacing:.06em}
+.glyph{display:block;text-align:center;line-height:56px}
+.brow{display:flex}.brow>div:first-child{width:108px;flex:none}.track{flex:1}.brow .pct{width:42px;flex:none}
+.notes{display:block}.note{margin-top:9px}
+button{-webkit-tap-highlight-color:transparent}
+</style></head><body><div class=card id=app><div class=emoji>🌸</div><h1>测你的灵魂真实年龄</h1><p class=sub>20题测出你骨子里到底几岁</p><button class=start onclick="start()">开始测试</button><p class=small>仅供娱乐 · 20道题 · 约2分钟出结果<br>凭第一感觉选，结果更准</p><noscript><p class=small>当前打开方式不支持测试，请复制链接到浏览器打开</p></noscript></div><script>
+var Q=[["周末没事，你最想干嘛", [["晒太阳喝茶散步", [1, 0, 0, 2]], ["买零食追动画打游戏", [2, 1, 0, 0]], ["约朋友出去浪一整天", [0, 2, 1, 0]], ["做计划提升自己", [0, 0, 2, 1]]]], ["你的手机相册里最多的是", [["表情包和美食", [2, 1, 0, 0]], ["工作截图和笔记", [0, 0, 2, 1]], ["自拍和旅行照", [0, 2, 1, 0]], ["风景和花花草草", [1, 0, 0, 2]]]], ["遇到不开心的事你会", [["睡一觉就看开了", [1, 0, 0, 2]], ["冷静分析想办法", [0, 0, 2, 1]], ["哭完吃顿好吃的就好", [2, 1, 0, 0]], ["找朋友吐槽发泄", [0, 2, 1, 0]]]], ["选一个最喜欢的礼物", [["可爱的玩偶盲盒", [2, 1, 0, 0]], ["实用的提升好物", [0, 0, 2, 1]], ["最新款数码产品", [0, 2, 1, 0]], ["舒服的养生用品", [1, 0, 0, 2]]]], ["朋友说你最大的特点是", [["佛系又自在", [1, 0, 0, 2]], ["像个开心果", [2, 1, 0, 0]], ["靠谱又通透", [0, 0, 2, 1]], ["永远有冲劲", [0, 2, 1, 0]]]], ["你对加班的态度是", [["为了梦想拼了", [0, 2, 1, 0]], ["身体要紧别硬撑", [1, 0, 0, 2]], ["该加就加有规划", [0, 0, 2, 1]], ["为什么要加班呀", [2, 1, 0, 0]]]], ["选一种饮品", [["枸杞养生茶", [1, 0, 0, 2]], ["无糖茶饮", [0, 0, 2, 1]], ["冰美式提神", [0, 2, 1, 0]], ["奶茶加珍珠", [2, 1, 0, 0]]]], ["旅行时你更爱", [["山水之间慢慢逛", [1, 0, 0, 2]], ["打卡网红地拍照", [0, 2, 1, 0]], ["博物馆和城市探索", [0, 0, 2, 1]], ["游乐园和美食街", [2, 1, 0, 0]]]], ["你的人生信条更像", [["年轻就要闯", [0, 2, 1, 0]], ["知足常乐", [1, 0, 0, 2]], ["开心最重要", [2, 1, 0, 0]], ["自律给我自由", [0, 0, 2, 1]]]], ["看到小动物你会", [["拍照发朋友圈", [0, 2, 1, 0]], ["蹲下来慢慢陪它", [1, 0, 0, 2]], ["微笑看看就走", [0, 0, 2, 1]], ["立刻冲过去摸摸", [2, 1, 0, 0]]]], ["你的作息更接近", [["规律早睡早起", [0, 0, 2, 1]], ["熬夜玩到不想睡", [2, 1, 0, 0]], ["夜生活丰富多彩", [0, 2, 1, 0]], ["早睡早起晒太阳", [1, 0, 0, 2]]]], ["十年后你希望自己", [["事业家庭都稳定", [0, 0, 2, 1]], ["身体健康心情好", [1, 0, 0, 2]], ["还是这么快乐", [2, 1, 0, 0]], ["闯出一片天地", [0, 2, 1, 0]]]], ["你的包包上最可能挂着", [["简约百搭小包", [0, 0, 2, 1]], ["潮流限定配饰", [0, 2, 1, 0]], ["可爱玩偶挂件", [2, 1, 0, 0]], ["舒服的帆布袋", [1, 0, 0, 2]]]], ["朋友生日你会送", [["亲手做的小惊喜", [2, 1, 0, 0]], ["健康养生的用品", [1, 0, 0, 2]], ["实用又体面的好物", [0, 0, 2, 1]], ["当下最热门的礼物", [0, 2, 1, 0]]]], ["你的手机桌面更像", [["卡通贴纸满满当当", [2, 1, 0, 0]], ["花草风景看着舒服", [1, 0, 0, 2]], ["简洁干净一眼找到", [0, 0, 2, 1]], ["时尚大片氛围感", [0, 2, 1, 0]]]], ["排队等很久你会", [["提前规划错峰出行", [0, 0, 2, 1]], ["买零食边吃边等", [2, 1, 0, 0]], ["不急，慢慢来就好", [1, 0, 0, 2]], ["刷热点吐槽两句", [0, 2, 1, 0]]]], ["选一门兴趣课你会选", [["画画烘焙好玩的", [2, 1, 0, 0]], ["太极书法园艺的", [1, 0, 0, 2]], ["短视频直播热门的", [0, 2, 1, 0]], ["职场技能提升的", [0, 0, 2, 1]]]], ["生气的时候你更像", [["嘟着嘴很快就忘", [2, 1, 0, 0]], ["冷静下来好好沟通", [0, 0, 2, 1]], ["想想就看开了不计较", [1, 0, 0, 2]], ["直接说出来不憋着", [0, 2, 1, 0]]]], ["你的钱包状态通常是", [["存钱买菜注重养生", [1, 0, 0, 2]], ["预算清楚心里有数", [0, 0, 2, 1]], ["零食玩具花得开心", [2, 1, 0, 0]], ["为热爱买单不手软", [0, 2, 1, 0]]]], ["理想的房间是", [["娃娃彩灯少女心", [2, 1, 0, 0]], ["潮玩海报个性十足", [0, 2, 1, 0]], ["绿植藤椅岁月静好", [1, 0, 0, 2]], ["整洁书桌井井有条", [0, 0, 2, 1]]]]];var R=[["8岁灵魂", "童心未泯小可爱", "你心里住着一个没长大的小孩：爱吃零食、爱看动画、开心就笑出声，难过也藏不住。和你在一起的人都会被你的快乐感染，日子再忙也能找到好玩的事。你的年轻不是装的，是你真的对世界还有好奇心。", "快乐源泉、好奇心、治愈感", "继续保留这份童心，但重要场合记得切换到靠谱模式，你会更招人喜欢。"], ["18岁灵魂", "青春热血少年感", "你的灵魂停在最热烈的年纪：敢爱敢恨、说走就走，不服输也不认命。别人说你冲动，其实你只是不愿意将就。你身上有一种少年气，越挫越勇，永远相信下一次会更好。", "热血、勇气、不服输", "把热血用在长期目标上，你的冲劲会变成别人追不上的执行力。"], ["35岁灵魂", "成熟通透姐姐感", "你年纪轻轻就活得很通透：不内耗、不纠缠，知道什么重要、什么不值得。朋友遇到事都爱找你拿主意，因为你情绪稳定、看问题准。你不是老成，你是提前活明白了。", "通透、稳定、有分寸", "偶尔也允许自己任性一次，太懂事的人更需要被照顾。"], ["60岁灵魂", "智慧长者松弛感", "你的灵魂像一位看透世事的长者：不争不抢、爱喝茶晒太阳，手机里全是养生和风景。你早就过了和人较劲的年纪，讲究的是舒服和自在。别人焦虑的时候，你已经在享受生活了。", "松弛、智慧、不内耗", "你的松弛是优势，但别太早躺平，偶尔给自己定个小目标，生活更有滋味。"]];var i=0,s=[0,0,0,0];var app=document.getElementById('app');
+function home(){app.className='card';app.innerHTML='<div class=emoji>🌸</div><h1>测你的灵魂真实年龄</h1><p class=sub>20题测出你骨子里到底几岁</p><button class=start onclick="start()">开始测试</button><p class=small>仅供娱乐 · 20道题 · 约2分钟出结果<br>凭第一感觉选，结果更准</p>';}
+function start(){i=0;s=[0,0,0,0];show();}
+function show(){app.className='card';if(i>=Q.length){done();return;}var h='<div class=bar><i style="width:'+(i/Q.length*100)+'%"></i></div><p class=sub>第 '+(i+1)+' / '+Q.length+' 题</p><h1 style="font-size:22px">'+Q[i][0]+'</h1>';for(var j=0;j<Q[i][1].length;j++){h+='<button onclick="pick('+j+')">'+Q[i][1][j][0]+'</button>';}app.innerHTML=h;}
+function pick(j){var w=Q[i][1][j][1];for(var k=0;k<4;k++){s[k]+=w[k];}i++;show();}
+function done(){var order=[0,1,2,3];order.sort(function(a,b){return s[b]-s[a];});var k=order[0],r=R[k],r2=R[order[1]];var total=0;for(var t=0;t<4;t++){total+=s[t];}if(!total){total=1;}
+var bars='';for(var j=0;j<R.length;j++){var pct=Math.round(s[j]/total*100);bars+='<div class="brow'+(j===k?' win':'')+'"><div>'+R[j][0]+'</div><div class=track><div class=fill style="width:'+pct+'%"></div></div><div class=pct>'+pct+'%</div></div>';}
+var parts=r[3].split('、');var chips='';for(var c=0;c<parts.length;c++){chips+='<span class=chip>'+parts[c]+'</span>';}
+app.className='card result-mode';
+app.innerHTML='<div class=poster><div class=p-in>'
++'<div class=p-top><span class=p-brand>测测研究所</span><span>仅供娱乐</span></div>'
++'<div class=p-head><div class=glyph>岁</div><div class=p-eyebrow>测你的灵魂真实年龄<span>20道题 · 我的结果揭晓</span></div></div>'
++'<div class="r-name'+(r[0].length>5?' long':'')+'">'+r[0]+'</div>'
++'<span class=r-tag>'+r[1]+'</span>'
++'<p class=r-desc>'+r[2]+'</p>'
++'<div class=chips>'+chips+'</div>'
++'<div class=sec>你的倾向分布</div>'+bars
++'<div class=notes>'
++'<div class=note><b>隐藏面 · </b>你还有一点「'+r2[0]+'」的特质，关键时刻会冒出来。</div>'
++'<div class=note><b>小建议 · </b>'+r[4]+'</div>'
++'</div>'
++'<div class=p-foot><b>测测研究所</b><span>截图分享 · 看看朋友测出什么</span></div>'
++'</div></div>'
++'<button class=again onclick="start()">再测一次</button>'
++'<p class=shot-hint>把上面整张卡截图保存，就可以发小红书 / 朋友圈</p>';}
+home();
+</script></body></html>
