@@ -63,17 +63,18 @@ function show(){var q=QS[idx],h='<div class="qmeta"><span>💗 凭第一感觉�
  q[1].forEach(function(o,i){h+='<button class="opt" onclick="pick('+o[1]+')"><b>'+"ABCD"[i]+'</b>'+o[0]+'</button>'});
  document.getElementById("quiz").innerHTML=h}
 function pick(s){score[s]+=3;for(var k=0;k<8;k++){if(k!==s)score[k]+=0.35}idx++;if(idx<QS.length)show();else finish()}
-function radar(vals){var cx=150,cy=140,R=92,h='<svg class="radar" width="300" height="285" viewBox="0 0 300 285">';
- for(var g=1;g<=4;g++){h+='<polygon points="'+vals.map(function(_,i){var a=-Math.PI/2+i*Math.PI/4;return (cx+Math.cos(a)*R*g/4)+','+(cy+Math.sin(a)*R*g/4)}).join(" ")+'" fill="none" stroke="#f3dbe6"/>'}
- var pts=vals.map(function(v,i){var a=-Math.PI/2+i*Math.PI/4,r=R*v/100;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
- h+='<polygon points="'+pts.map(function(p){return p.join(",")}).join(" ")+'" fill="rgba(139,124,200,.28)" stroke="#6d5aa8" stroke-width="2.5"/>';
- pts.forEach(function(p,i){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#fff" stroke="'+COLORS[i]+'" stroke-width="3"/>'});
- RS.forEach(function(r,i){var a=-Math.PI/2+i*Math.PI/4,x=cx+Math.cos(a)*(R+26),y=cy+Math.sin(a)*(R+20);h+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5a6d">'+r.name.replace("型","")+'</text>'});
+function radar(vals){var dims=["温柔力","快乐力","安全感","浪漫力","专一力","上进力"],cx=150,cy=140,R=92,h='<svg class="radar" width="300" height="285" viewBox="0 0 300 285">';
+ for(var g=1;g<=4;g++){h+='<polygon points="'+vals.map(function(_,i){var a=-Math.PI/2+i*Math.PI/3;return (cx+Math.cos(a)*R*g/4)+','+(cy+Math.sin(a)*R*g/4)}).join(" ")+'" fill="none" stroke="#f3dbe6"/>'}
+ var pts=vals.map(function(v,i){var a=-Math.PI/2+i*Math.PI/3,r=R*v/100;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
+ h+='<polygon points="'+pts.map(function(p){return p.join(",")}).join(" ")+'" fill="rgba(225,77,131,.22)" stroke="#e14d83" stroke-width="2.5"/>';
+ pts.forEach(function(p,i){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#fff" stroke="#e14d83" stroke-width="3"/>'});
+ dims.forEach(function(n,i){var a=-Math.PI/2+i*Math.PI/3,x=cx+Math.cos(a)*(R+30),y=cy+Math.sin(a)*(R+22);h+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="14" font-weight="800" fill="#8a5a6d">'+n+' '+vals[i]+'</text>'});
  return h+'</svg>'}
 function finish(){document.getElementById("quiz").classList.add("hidden");
  var win=0;for(var k=1;k<8;k++)if(score[k]>score[win])win=k;
  var mx=Math.max.apply(null,score),vals=score.map(function(s){return Math.round(52+s/mx*34)});
  var match=vals[win],r=RS[win],C=2*Math.PI*54;
+ var hex=[Math.round((vals[0]+vals[4])/2),Math.round((vals[1]+vals[5])/2),Math.round((vals[2]+vals[4])/2),Math.round((vals[3]+vals[0])/2),Math.round((vals[4]+vals[7])/2),Math.round((vals[6]+vals[2])/2)];
  var order=vals.map(function(v,i){return [v,i]}).sort(function(a,b){return b[0]-a[0]});
  var bars=order.map(function(o){return '<div class="brow"><span>'+RS[o[1]].name.replace("型","")+'</span><div class="track"><div class="fill" style="width:'+o[0]+'%;background:'+COLORS[o[1]]+'"></div></div><span>'+o[0]+'</span></div>'}).join("");
  document.getElementById("result").innerHTML=
@@ -83,7 +84,7 @@ function finish(){document.getElementById("quiz").classList.add("hidden");
  +'<div class="card sec"><h2>✨ 他是什么样的男生 <small>Who he is</small></h2><p>'+r.who+'</p></div>'
  +'<div class="card sec"><h2>♡ 为什么偏偏是你 <small>Why you</small></h2><p>'+r.why+'</p></div>'
  +'<div class="card sec"><h2>💌 他心动的样子 <small>How he shows it</small></h2><p>'+r.show+'。当他开始这样对你，就是在用行动告诉你：他想坚定地选择你。</p><p style="margin-top:12px">🌷 相处小建议：'+r.advice+'</p><p style="margin-top:12px">🐰 隐藏面：'+r.hidden+'</p></div>'
- +'<div class="card"><h2>⚡ 你的心动分布 <small>Field radar</small></h2>'+radar(vals)+bars+'</div>'
+ +'<div class="card"><h2>⚡ 你的六角心动雷达 <small>Field radar</small></h2>'+radar(hex)+bars+'</div>'
  +'<button class="start" onclick="start()">再测一次 💗</button><p class="note">测测小兔 · 仅供娱乐<br>截图分享你的结果，看看朋友测出哪一型</p>';
  document.getElementById("result").classList.remove("hidden");window.scrollTo(0,0)}
 </script></body></html>
