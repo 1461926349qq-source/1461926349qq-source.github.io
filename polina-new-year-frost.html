@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Для Полины · С Новым годом!</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Georgia,'Times New Roman',serif;background:#0b1226;color:#fff;overflow:hidden;height:100dvh}
+#scene{position:fixed;inset:0;background:linear-gradient(180deg,#0a1128 0%,#16244d 45%,#24365f 75%,#31497a 100%);transition:filter 1.2s}
+#scene.warm{filter:sepia(.35) saturate(1.25) brightness(1.12)}
+#warmGlow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 78%,rgba(255,180,90,.0),transparent 60%);transition:background 1.5s;z-index:6}
+#warmGlow.on{background:radial-gradient(ellipse at 50% 78%,rgba(255,180,90,.42),transparent 65%)}
+canvas.fx{position:fixed;inset:0;pointer-events:none}
+#snow{z-index:3}#fireworks{z-index:8}
+/* window frame */
+#window{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(94vw,560px);height:min(76dvh,720px);z-index:4}
+.frame{position:absolute;inset:0;border:14px solid #4a2f1d;border-radius:10px;box-shadow:inset 0 0 0 4px #6b452a,0 24px 60px rgba(0,0,0,.65);background:linear-gradient(180deg,#101d42,#1d3263 60%,#2a447c);overflow:hidden}
+.frame:before,.frame:after{content:"";position:absolute;background:#4a2f1d;z-index:5}
+.frame:before{left:50%;top:0;width:10px;height:100%;transform:translateX(-50%)}
+.frame:after{top:34%;left:0;height:10px;width:100%}
+#city{position:absolute;bottom:0;left:0;width:100%;height:46%;z-index:1}
+.winlight{fill:#ffd98a;opacity:.08;transition:opacity .8s}
+.winlight.lit{opacity:.95}
+#moon{position:absolute;top:6%;right:9%;width:44px;height:44px;border-radius:50%;background:#f7ead0;box-shadow:0 0 34px 12px rgba(247,234,208,.45);z-index:1}
+#letter{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:7% 9%;text-align:center}
+#letterText{font-size:clamp(16px,4.4vw,21px);line-height:1.75;color:#fff7e6;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 26px rgba(255,205,130,.35);font-style:italic}
+#frost{position:absolute;inset:0;z-index:4;touch-action:none;cursor:pointer}
+#hint{position:absolute;left:50%;top:16%;transform:translateX(-50%) rotate(-3deg);z-index:6;font-size:clamp(24px,7vw,36px);font-style:italic;color:rgba(255,255,255,.92);text-shadow:0 2px 18px rgba(140,190,255,.9);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#hint small{display:block;text-align:center;font-size:14px;opacity:.85;margin-top:4px}
+/* sill */
+#sill{position:absolute;left:-4%;right:-4%;bottom:-34px;height:26px;background:linear-gradient(180deg,#7a5233,#4a2f1d);border-radius:6px;box-shadow:0 12px 26px rgba(0,0,0,.55);z-index:7}
+.item{position:absolute;bottom:14px;z-index:8;background:none;border:none;font-size:40px;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6));transition:transform .25s;line-height:1}
+.item:active{transform:scale(1.18)}
+#cup{left:6%}#ticket{left:50%;transform:translateX(-50%);font-size:34px}#candle{right:6%}
+#candle .flame{display:none}
+#candle.lit .flame{display:inline}
+#candle.lit{filter:drop-shadow(0 0 18px rgba(255,190,90,.95))}
+/* top bar */
+#bar{position:fixed;top:10px;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none}
+#bar button{pointer-events:auto;background:rgba(16,26,54,.72);color:#ffe9c4;border:1px solid rgba(255,217,138,.55);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;backdrop-filter:blur(4px)}
+#saveBtn{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;background:linear-gradient(180deg,#b8324a,#8e2138);color:#fff;border:1px solid #ffb3c0;border-radius:999px;padding:11px 22px;font-size:15px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.5);display:none}
+/* popup */
+#pop{position:fixed;left:50%;bottom:74px;transform:translate(-50%,20px);width:min(88vw,430px);z-index:30;background:rgba(255,248,232,.97);color:#4a2c1a;border-radius:16px;padding:18px 20px;font-size:16px;line-height:1.65;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.35s}
+#pop.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#pop button{margin-top:10px;background:#8e2138;color:#fff;border:none;border-radius:999px;padding:7px 18px;cursor:pointer}
+/* finale */
+#finale{position:fixed;left:50%;top:9%;transform:translateX(-50%);z-index:15;text-align:center;opacity:0;transition:opacity 1.2s;pointer-events:none;width:94vw}
+#finale.show{opacity:1}
+#finale h1{font-size:clamp(34px,10vw,58px);color:#ffe9a8;text-shadow:0 0 26px rgba(255,190,90,.9),0 4px 18px rgba(0,0,0,.7)}
+#finale p{margin-top:6px;font-size:clamp(15px,4.4vw,19px);color:#fff3d9;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+/* envelope */
+#envelopeWrap{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 38%,#27396e,#0a1128 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .9s,transform .9s}
+#envelopeWrap.gone{opacity:0;transform:scale(1.12);pointer-events:none}
+#envTitle{font-size:clamp(22px,6.5vw,34px);color:#ffe9c4;text-align:center;line-height:1.5;padding:0 20px}
+#envelope{position:relative;width:min(82vw,380px);height:240px;cursor:pointer;animation:float 2.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.envBody{position:absolute;inset:0;background:linear-gradient(160deg,#fdf3dd,#f3dfba);border-radius:12px;box-shadow:0 28px 60px rgba(0,0,0,.6)}
+.envFlap{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,#b8324a,#8e2138);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;transform-origin:top;transition:transform .8s;z-index:3}
+#envelope.open .envFlap{transform:rotateX(180deg)}
+.envLetter{position:absolute;left:6%;right:6%;top:10%;height:82%;background:#fffdf6;border-radius:8px;z-index:2;display:flex;align-items:center;justify-content:center;font-size:20px;color:#8e2138;font-style:italic;transition:transform .9s .25s;text-align:center;padding:12px}
+#envelope.open .envLetter{transform:translateY(-58%)}
+.seal{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#e35a72,#8e2138);z-index:4;display:flex;align-items:center;justify-content:center;font-size:26px;color:#ffe9c4;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#envHint{color:#cdd9ff;font-size:16px}
+</style></head><body>
+<div id="scene"></div>
+<canvas id="snow" class="fx"></canvas>
+<div id="window">
+  <div class="frame" id="frame">
+    <div id="moon"></div>
+    <svg id="city" viewBox="0 0 560 300" preserveAspectRatio="none"></svg>
+    <div id="letter"><div id="letterText"></div></div>
+    <canvas id="frost"></canvas>
+    <div id="hint">Протри стекло<small>проведи пальцем ✦ 用手指擦开雾气</small></div>
+  </div>
+  <div id="sill"></div>
+  <button class="item" id="cup" title="чай">🍵</button>
+  <button class="item" id="ticket" title="билет">🎫</button>
+  <button class="item" id="candle" title="свеча"><span class="flame">🔥</span>🕯️</button>
+</div>
+<div id="warmGlow"></div>
+<canvas id="fireworks" class="fx"></canvas>
+<div id="finale"><h1>С Новым годом!</h1><p id="finaleText">Полина, пусть новый год будет тёплым, как свет в этом окне. ❄️</p></div>
+<div id="bar">
+  <button id="langBtn">中文译文</button>
+  <button id="soundBtn">🔊 звук</button>
+</div>
+<button id="saveBtn">💌 Сохранить открытку · 保存明信片</button>
+<div id="pop"><div id="popText"></div><button onclick="hidePop()">хорошо</button></div>
+
+<div id="envelopeWrap">
+  <div id="envTitle">Для Полины 💌<br><span style="font-size:.62em;color:#cdd9ff">письмо в зимнюю ночь · 冬夜里的一封信</span></div>
+  <div id="envelope">
+    <div class="envBody"></div>
+    <div class="envLetter">С Новым годом,<br>Полина! ❄️</div>
+    <div class="envFlap"></div>
+    <div class="seal">❄</div>
+  </div>
+  <div id="envHint">нажми на конверт · 点击信封打开</div>
+</div>
+
+<script>
+const RU=`Дорогая Полина, с Новым годом!<br><br>Это наш первый Новый год вместе. Хотя ты сейчас в Иркутске, моё сердце всегда рядом с тобой. Спасибо за твою улыбку, нежность и доброту.<br><br>Желаю тебе здоровья, радости и успешной учёбы, пусть все твои желания постепенно сбываются. Надеюсь, в новом году мы будем чаще видеться, гулять по снегу, смотреть на синий лёд Байкала, а я приготовлю для тебя настоящие китайские блюда.<br><br>Я буду беречь тебя и заботиться о тебе.<br><br>С Новым годом, моя Полина! ❄️`;
+const ZH=`亲爱的 Полина，新年快乐！<br><br>这是我们一起迎接的第一个新年。虽然你现在在伊尔库茨克，我的心永远在你身边。谢谢你的笑容、温柔和善良。<br><br>祝你身体健康、开开心心、学习顺利，愿你所有的愿望都慢慢实现。希望新的一年我们能见面更多次，一起在雪地里散步，一起去看贝加尔湖的蓝冰，我还会亲手给你做真正的中国菜。<br><br>我会珍惜你、照顾你。<br><br>新年快乐，我的 Полина！❄️`;
+let lang='ru';
+const letterText=document.getElementById('letterText');letterText.innerHTML=RU;
+document.getElementById('langBtn').onclick=e=>{lang=lang==='ru'?'zh':'ru';letterText.innerHTML=lang==='ru'?RU:ZH;e.target.textContent=lang==='ru'?'中文译文':'Русский';};
+
+/* city */
+const city=document.getElementById('city');let svg='',x=0;const lights=[];
+while(x<560){const w=34+Math.random()*52,h=90+Math.random()*180;
+ svg+=`<rect x="${x}" y="${300-h}" width="${w}" height="${h}" fill="#0d1836"/>`;
+ for(let wy=300-h+14;wy<282;wy+=20)for(let wx=x+7;wx<x+w-9;wx+=16){const id='wl'+lights.length;lights.push(id);svg+=`<rect id="${id}" class="winlight" x="${wx}" y="${wy}" width="8" height="11" rx="1"/>`;}
+ x+=w+4;}
+city.innerHTML=svg;
+function lightUp(n){for(let i=0;i<n&&i<lights.length;i++){const el=document.getElementById(lights[Math.floor(i*lights.length/Math.max(n,1))]);if(el)el.classList.add('lit');}}
+
+/* snow */
+const sc=document.getElementById('snow'),sx=sc.getContext('2d');let flakes=[];
+function sizeFx(){[sc,fc].forEach(c=>{c.width=innerWidth;c.height=innerHeight;});}
+const fc=document.getElementById('fireworks'),fx=fc.getContext('2d');
+sizeFx();addEventListener('resize',()=>{sizeFx();initFrost();});
+for(let i=0;i<150;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,d:Math.random()*6.28});
+(function snowLoop(t){sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle='rgba(255,255,255,.9)';
+ flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/1400+f.d)*.4;if(f.y>sc.height){f.y=-4;f.x=Math.random()*sc.width;}sx.beginPath();sx.arc(f.x,f.y,f.r,0,6.29);sx.fill();});
+ requestAnimationFrame(snowLoop);})(0);
+
+/* fireworks + sound */
+let parts=[],audioCtx=null,soundOn=true;
+function ensureAudio(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();}
+function popSound(){if(!soundOn||!audioCtx)return;const t=audioCtx.currentTime;
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';
+ o.frequency.setValueAtTime(180+Math.random()*220,t);o.frequency.exponentialRampToValueAtTime(46,t+.32);
+ g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.36);
+ o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.4);
+ for(let i=0;i<7;i++){const n=audioCtx.createOscillator(),ng=audioCtx.createGain(),st=t+.05+Math.random()*.3;
+  n.type='triangle';n.frequency.value=1400+Math.random()*2200;
+  ng.gain.setValueAtTime(.045,st);ng.gain.exponentialRampToValueAtTime(.001,st+.16);
+  n.connect(ng).connect(audioCtx.destination);n.start(st);n.stop(st+.2);}}
+function melody(){if(!soundOn||!audioCtx)return;const notes=[659,784,988,784,880,784,659,587,659,784,988,1175,988,880,784,659];
+ notes.forEach((f,i)=>{const t=audioCtx.currentTime+i*.34,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.11,t+.03);
+  g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+1.15);});}
+function burst(bx,by,big){const colors=['#ffd98a','#ff8fa8','#9fd0ff','#c4a8ff','#a8ffc9','#fff3d9'];
+ const c=colors[Math.floor(Math.random()*colors.length)],n=big?110:55;
+ for(let i=0;i<n;i++){const a=Math.random()*6.29,v=(big?2.2:1.4)+Math.random()*(big?4.4:2.8);
+  parts.push({x:bx??Math.random()*fc.width,y:by??fc.height*(.14+Math.random()*.3),vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c});}
+ popSound();}
+(function fwLoop(){fx.clearRect(0,0,fc.width,fc.height);fx.globalCompositeOperation='lighter';
+ parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life-=.011;
+  fx.globalAlpha=Math.max(p.life,0);fx.fillStyle=p.c;fx.beginPath();fx.arc(p.x,p.y,2.1,0,6.29);fx.fill();});
+ fx.globalAlpha=1;requestAnimationFrame(fwLoop);})();
+document.getElementById('soundBtn').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'🔊 звук':'🔇 звук';if(soundOn){ensureAudio();melody();}};
+
+/* envelope */
+let opened=false;
+document.getElementById('envelope').onclick=()=>{if(opened)return;opened=true;ensureAudio();
+ document.getElementById('envelope').classList.add('open');melody();
+ setTimeout(()=>{document.getElementById('envelopeWrap').classList.add('gone');
+  for(let i=0;i<6;i++)setTimeout(()=>burst(null,null,true),i*340);},950);};
+
+/* frost wipe */
+const frost=document.getElementById('frost'),fr=frost.getContext('2d'),frame=document.getElementById('frame');
+let wiping=false,wiped=0,finaleDone=false;
+function initFrost(){const r=frame.getBoundingClientRect();frost.width=r.width;frost.height=r.height;
+ const g=fr.createLinearGradient(0,0,0,frost.height);
+ g.addColorStop(0,'rgba(214,230,248,.96)');g.addColorStop(.5,'rgba(190,212,240,.94)');g.addColorStop(1,'rgba(168,196,232,.96)');
+ fr.globalCompositeOperation='source-over';fr.fillStyle=g;fr.fillRect(0,0,frost.width,frost.height);
+ for(let i=0;i<900;i++){fr.fillStyle=`rgba(255,255,255,${Math.random()*.5})`;
+  fr.beginPath();fr.arc(Math.random()*frost.width,Math.random()*frost.height,Math.random()*2.2,0,6.29);fr.fill();}
+ for(let i=0;i<46;i++){const cx=Math.random()*frost.width,cy=Math.random()*frost.height;
+  fr.strokeStyle='rgba(255,255,255,.55)';fr.lineWidth=1;
+  for(let k=0;k<6;k++){const a=k*1.047;fr.beginPath();fr.moveTo(cx,cy);fr.lineTo(cx+Math.cos(a)*9,cy+Math.sin(a)*9);fr.stroke();}}
+ fr.globalCompositeOperation='destination-out';}
+initFrost();
+function wipeAt(e){const r=frost.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left,cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top;
+ const rad=Math.max(r.width,r.height)*.085;
+ const g=fr.createRadialGradient(cx,cy,0,cx,cy,rad);
+ g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.72,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,0)');
+ fr.fillStyle=g;fr.beginPath();fr.arc(cx,cy,rad,0,6.29);fr.fill();
+ document.getElementById('hint').style.opacity=.25;checkProgress();}
+let lastCheck=0;
+function checkProgress(){const now=Date.now();if(now-lastCheck<450)return;lastCheck=now;
+ try{const d=fr.getImageData(0,0,frost.width,frost.height).data;let clear=0,total=0;
+  for(let i=3;i<d.length;i+=64){total++;if(d[i]<40)clear++;}
+  wiped=clear/total;}catch(_){wiped=Math.min(wiped+.04,1);}
+ lightUp(Math.floor(wiped*lights.length));
+ if(wiped>.32)document.getElementById('saveBtn').style.display='block';
+ if(wiped>.55&&!finaleDone)doFinale();}
+frost.addEventListener('pointerdown',e=>{wiping=true;ensureAudio();wipeAt(e);});
+frost.addEventListener('pointermove',e=>{if(wiping)wipeAt(e);});
+addEventListener('pointerup',()=>wiping=false);
+frost.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+
+function doFinale(){if(finaleDone)return;finaleDone=true;
+ document.getElementById('finale').classList.add('show');
+ document.getElementById('saveBtn').style.display='block';
+ lightUp(lights.length);
+ for(let i=0;i<8;i++)setTimeout(()=>burst(null,null,true),i*420);
+ melody();}
+
+/* sill items */
+const pop=document.getElementById('pop'),popText=document.getElementById('popText');
+function showPop(t){popText.innerHTML=t;pop.classList.add('show');}
+function hidePop(){pop.classList.remove('show');}
+document.getElementById('cup').onclick=()=>{ensureAudio();showPop('🍵 Помнишь, как мы гуляли по Уханю? Тёплый чай, вечерний город и ты рядом — я до сих пор улыбаюсь, когда вспоминаю это.<br><span style="font-size:.86em;opacity:.75">还记得我们在武汉散步的时候吗？热茶、夜晚的城市，还有你，想到就忍不住笑。</span>');};
+document.getElementById('ticket').onclick=()=>{ensureAudio();showPop('🎫 Это билет в нашу следующую встречу. Дата пока только в мечтах, но я очень надеюсь, что скоро мы снова увидимся — и я уже жду этот день.<br><span style="font-size:.86em;opacity:.75">这是通往我们下次见面的票。日子还只是期待，但我真的希望很快能再见到你，我已经在等那一天了。</span>');};
+document.getElementById('candle').onclick=e=>{ensureAudio();const c=document.getElementById('candle');
+ c.classList.add('lit');document.getElementById('scene').classList.add('warm');
+ document.getElementById('warmGlow').classList.add('on');doFinale();
+ showPop('🕯️ Пусть в новом году у тебя всегда будет тёплый свет — и человек, который его для тебя зажигает.<br><span style="font-size:.86em;opacity:.75">愿新的一年你身边永远有温暖的光，也有一个为你点亮它的人。</span>');};
+
+/* postcard save */
+document.getElementById('saveBtn').onclick=()=>{const c=document.createElement('canvas');c.width=900;c.height=1200;const g=c.getContext('2d');
+ const grad=g.createLinearGradient(0,0,0,1200);grad.addColorStop(0,'#0a1128');grad.addColorStop(.6,'#1d3263');grad.addColorStop(1,'#31497a');
+ g.fillStyle=grad;g.fillRect(0,0,900,1200);
+ g.fillStyle='#f7ead0';g.beginPath();g.arc(740,150,44,0,6.29);g.fill();
+ for(let i=0;i<260;i++){g.fillStyle=`rgba(255,255,255,${.35+Math.random()*.65})`;g.beginPath();g.arc(Math.random()*900,Math.random()*1200,1+Math.random()*2.6,0,6.29);g.fill();}
+ let bx=0;while(bx<900){const w=60+Math.random()*90,h=180+Math.random()*300;g.fillStyle='#0d1836';g.fillRect(bx,1200-h,w,h);
+  for(let wy=1200-h+24;wy<1160;wy+=38)for(let wx=bx+12;wx<bx+w-18;wx+=30){g.fillStyle=Math.random()>.35?'rgba(255,217,138,.95)':'rgba(255,217,138,.16)';g.fillRect(wx,wy,14,19);}
+  bx+=w+7;}
+ g.strokeStyle='#6b452a';g.lineWidth=26;g.strokeRect(48,90,804,900);
+ g.fillStyle='#ffe9a8';g.textAlign='center';g.font='italic bold 64px Georgia';g.fillText('С Новым годом!',450,220);
+ g.fillStyle='#fff7e6';g.font='italic 37px Georgia';
+ const lines=['Дорогая Полина,','это наш первый Новый год вместе.','Хотя ты в Иркутске,','моё сердце всегда рядом с тобой.','','Желаю здоровья, радости','и успешной учёбы.','Надеюсь, мы скоро увидимся —','гулять по снегу и смотреть','на синий лёд Байкала.','','Я буду беречь тебя. ❄️'];
+ lines.forEach((l,i)=>g.fillText(l,450,320+i*52));
+ g.font='italic 30px Georgia';g.fillStyle='#cdd9ff';g.fillText('зимняя ночь · для Полины',450,1120);
+ const a=document.createElement('a');a.download='polina-new-year-postcard.png';a.href=c.toDataURL('image/png');a.click();};
+</script></body></html>
