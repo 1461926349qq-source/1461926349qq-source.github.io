@@ -113,14 +113,14 @@ canvas.fx{position:fixed;inset:0;pointer-events:none}
   <div id="sill"></div>
   <button class="item" id="cup" title="чай" aria-label="чай">🍵</button>
   <button class="item" id="ticket" title="билет" aria-label="билет">🎟️</button>
-  <button class="item" id="cassette" title="музыка" aria-label="музыка">📻</button>
+  <button class="item" id="cassette" title="тишина" aria-label="тишина">📻</button>
   <button class="item" id="candle" title="свеча" aria-label="свеча"><span class="flame">🔥</span>🕯️</button>
 </div>
 <div id="warmGlow"></div>
 <canvas id="fireworks" class="fx"></canvas>
 <div id="finale"><h1 id="finaleTitle">С Новым годом!</h1><p id="finaleSub">Полина, пусть новый год будет тёплым, как свет в этом окне. ❄️</p></div>
 <button class="corner" id="showAll">Показать всё</button><button class="corner" id="refog" style="top:max(60px,calc(env(safe-area-inset-top) + 52px));left:14px;padding:8px 12px;font-size:13px">🌫 Ещё раз · 再起一层雾</button><div id="tz" style="position:fixed;top:max(108px,calc(env(safe-area-inset-top) + 100px));left:16px;z-index:20;font-size:11.5px;color:rgba(205,217,255,.75)"></div>
-<button class="corner" id="musicBtn" aria-label="музыка">♪ Играть · зимняя мелодия</button>
+<button class="corner" id="musicBtn" aria-label="звук">🔇 Звук: выкл · 声音关</button>
 <button class="corner" id="langBtn">RU / 中文</button>
 <button id="saveBtn">💌 Сохранить открытку · 保存明信片</button>
 <div id="pop"><div id="popText"></div><button onclick="hidePop()">хорошо</button></div>
@@ -140,7 +140,7 @@ canvas.fx{position:fixed;inset:0;pointer-events:none}
     <div class="envFlap"></div>
     <div class="seal">❄</div>
   </div>
-  <div id="envHint">нажми на конверт · 点击信封打开<br><span style="font-size:.88em;opacity:.8">♪ звук включится, когда начнёшь протирать стекло</span></div>
+  <div id="envHint">нажми на конверт · 点击信封打开<br><span style="font-size:.88em;opacity:.8">🔇 без музыки · только тихие звуки, если включишь звук</span></div>
 </div>
 
 <script>
@@ -181,93 +181,23 @@ function burst(big){const colors=['#ffd98a','#ff8fa8','#9fd0ff','#c4a8ff','#a8ff
   fx.globalAlpha=Math.max(p.life,0);fx.fillStyle=p.c;fx.beginPath();fx.arc(p.x,p.y,2,0,6.29);fx.fill();});
  fx.globalAlpha=1;requestAnimationFrame(fwLoop);})();
 
-/* ---------- audio: default muted, WebAudio erhu + piano winter atmosphere ---------- */
-let AC=null,master=null,musicOn=false,musicTimer=null,bar=0,altMode=false;
+/* ---------- audio: no background music, only very quiet effects, muted by default ---------- */
+let AC=null,master=null,soundOn=false;
 function ensureAudio(){if(AC){if(AC.state==='suspended')AC.resume();return true;}
  try{AC=new (window.AudioContext||window.webkitAudioContext)();
   master=AC.createGain();master.gain.value=0;master.connect(AC.destination);return true;}
  catch(e){return false;}}
-function pianoNote(freq,t,vel,dur){if(!AC)return;
- const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
- o.type='sine';o.frequency.value=freq;o2.type='triangle';o2.frequency.value=freq*2;
- const g2=AC.createGain();g2.gain.value=.16;
- f.type='lowpass';f.frequency.value=2100;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+.012);
- g.gain.exponentialRampToValueAtTime(vel*.32,t+.28);
- g.gain.exponentialRampToValueAtTime(.0001,t+(dur||2.4));
- o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(master);
- o.start(t);o2.start(t);o.stop(t+(dur||2.4)+.1);o2.stop(t+(dur||2.4)+.1);}
-/* original winter erhu+piano atmosphere, synthesized live.
-   No copyrighted recording and no copied melody: a slow pentatonic
-   long-tone line with portamento/vibrato over sparse piano chords. */
-const CHORDS_A=[[220,329.63,440,554.37],[174.61,261.63,349.23,440],[196,293.66,392,493.88],[164.81,246.94,329.63,440]];
-const CHORDS_B=[[196,293.66,440,587.33],[220,329.63,493.88,659.25],[174.61,261.63,440,523.25],[146.83,220,369.99,440]];
-/* erhu phrases: [freq, startBeat, beats] — original, restrained, lots of air */
-const ERHU_A=[
- [[587.33,0,3.2],[493.88,3.4,2.6]],
- [[440,0,2.8],[554.37,3,3]],
- [[493.88,0,3.4],[659.25,3.6,2.4]],
- [[554.37,0,2.6],[440,2.8,3.2]]];
-const ERHU_B=[
- [[659.25,0,3],[587.33,3.2,2.8]],
- [[739.99,0,2.6],[659.25,2.8,3.2]],
- [[587.33,0,3.4],[493.88,3.6,2.4]],
- [[554.37,0,3],[440,3.2,2.8]]];
-let prevErhu=440;
-function erhuNote(freq,t,dur,vel){
- if(!AC)return;
- const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();
- const bp=AC.createBiquadFilter(),lp=AC.createBiquadFilter();
- o.type='sawtooth';o2.type='triangle';
- /* portamento: slide up/down into the note like an erhu finger glide */
- const from=Math.max(180,prevErhu*.96);
- o.frequency.setValueAtTime(from,t);
- o.frequency.exponentialRampToValueAtTime(freq,t+.42);
- o2.frequency.setValueAtTime(from*2,t);
- o2.frequency.exponentialRampToValueAtTime(freq*2,t+.42);
- prevErhu=freq;
- /* delayed gentle vibrato */
- const lfo=AC.createOscillator(),lfoG=AC.createGain();
- lfo.type='sine';lfo.frequency.value=5.1;
- lfoG.gain.setValueAtTime(0,t);
- lfoG.gain.linearRampToValueAtTime(freq*.006,t+Math.min(1.4,dur*.55));
- lfo.connect(lfoG);lfoG.connect(o.frequency);
- bp.type='bandpass';bp.frequency.value=980;bp.Q.value=.65;
- lp.type='lowpass';lp.frequency.value=2600;
- const g2=AC.createGain();g2.gain.value=.22;
- g.gain.setValueAtTime(0,t);
- g.gain.linearRampToValueAtTime(vel,t+.38);
- g.gain.setValueAtTime(vel,t+Math.max(.4,dur-.55));
- g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- o.connect(bp);o2.connect(g2);g2.connect(bp);bp.connect(lp);lp.connect(g);g.connect(master);
- o.start(t);o2.start(t);lfo.start(t);
- o.stop(t+dur+.1);o2.stop(t+dur+.1);lfo.stop(t+dur+.1);}
-function playBar(){if(!musicOn||!AC)return;
- const chords=altMode?CHORDS_B:CHORDS_A,ch=chords[bar%chords.length];
- const phrase=(altMode?ERHU_B:ERHU_A)[bar%4];bar++;
- const t0=AC.currentTime+.08,beat=.62;
- /* sparse piano: low root, then two soft chord tones, lots of space */
- pianoNote(ch[0]/2,t0,.085,4.2);
- pianoNote(ch[1],t0+beat*1.5,.045,3.4);
- pianoNote(ch[2],t0+beat*3.2,.04,3.2);
- pianoNote(ch[3],t0+beat*4.8,.032,2.8);
- /* erhu long tones on top */
- phrase.forEach(n=>erhuNote(n[0],t0+n[1]*beat,n[2]*beat,.052));
- musicTimer=setTimeout(playBar,beat*6.4*1000);}
-function setMusic(on){if(on){if(!ensureAudio())return;musicOn=true;
+function setSound(on){if(on){if(!ensureAudio())return;soundOn=true;
    master.gain.cancelScheduledValues(AC.currentTime);
    master.gain.setValueAtTime(master.gain.value,AC.currentTime);
-   master.gain.linearRampToValueAtTime(.85,AC.currentTime+1.8);
-   if(!musicTimer)playBar();
-  }else{musicOn=false;
+   master.gain.linearRampToValueAtTime(.85,AC.currentTime+.5);
+  }else{soundOn=false;
    if(AC&&master){master.gain.cancelScheduledValues(AC.currentTime);
     master.gain.setValueAtTime(master.gain.value,AC.currentTime);
-    master.gain.linearRampToValueAtTime(0,AC.currentTime+.8);}
-   clearTimeout(musicTimer);musicTimer=null;}
- const mb=document.getElementById('musicBtn');mb.classList.toggle('on',musicOn);mb.textContent=musicOn?'❚❚ Пауза · зимняя мелодия':'♪ Играть · зимняя мелодия';
- document.getElementById('cassette').classList.toggle('playing',musicOn&&altMode);}
-document.getElementById('musicBtn').onclick=()=>setMusic(!musicOn);
-function noiseBurst(dur,freqFrom,freqTo,vol,type){if(!musicOn||!AC)return;
+    master.gain.linearRampToValueAtTime(0,AC.currentTime+.4);}}
+ const mb=document.getElementById('musicBtn');mb.classList.toggle('on',soundOn);mb.textContent=soundOn?'🔊 Звук: вкл · 声音开':'🔇 Звук: выкл · 声音关';}
+document.getElementById('musicBtn').onclick=()=>setSound(!soundOn);
+function noiseBurst(dur,freqFrom,freqTo,vol,type){if(!soundOn||!AC)return;
  const len=Math.floor(AC.sampleRate*dur),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
  const src=AC.createBufferSource();src.buffer=buf;
@@ -282,7 +212,7 @@ function wipeSound(){const n=Date.now();if(n-lastWipeSnd<190)return;lastWipeSnd=
  noiseBurst(.16,2600,1500,.018,'bandpass');}
 function matchSound(){noiseBurst(.34,3400,700,.05,'highpass');
  setTimeout(()=>noiseBurst(.5,900,420,.02,'lowpass'),120);}
-function distantBoom(){if(!musicOn||!AC)return;
+function distantBoom(){if(!soundOn||!AC)return;
  const t=AC.currentTime+.18,o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
  o.type='sine';o.frequency.setValueAtTime(96,t);o.frequency.exponentialRampToValueAtTime(42,t+.7);
  f.type='lowpass';f.frequency.value=240;
@@ -336,7 +266,7 @@ document.getElementById('refog').onclick=()=>{dissolved=false;wiped=0;frost.styl
 (function(){function tz(){try{const f=z=>new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());document.getElementById('tz').textContent='Иркутск '+f('Asia/Irkutsk')+' · 北京 '+f('Asia/Shanghai');}catch(_){}}tz();setInterval(tz,60000);})();
 frost.addEventListener('pointerdown',e=>{e.preventDefault();wiping=true;
  try{frost.setPointerCapture(e.pointerId);}catch(_){}
- if(!startedWipe){startedWipe=true;if(!musicOn)setMusic(true);}
+ if(!startedWipe){startedWipe=true;}
  wipeAt(e);});
 frost.addEventListener('pointermove',e=>{if(wiping){e.preventDefault();wipeAt(e);}});
 addEventListener('pointerup',()=>wiping=false);
@@ -350,7 +280,7 @@ function doFinale(){if(finaleDone)return;finaleDone=true;
 
 /* ---------- windowsill: private corner ---------- */
 const pop=document.getElementById('pop'),popText=document.getElementById('popText');
-function duck(v){if(AC&&master&&musicOn){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setValueAtTime(master.gain.value,AC.currentTime);master.gain.linearRampToValueAtTime(v,AC.currentTime+.6);}}
+function duck(v){if(AC&&master&&soundOn){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setValueAtTime(master.gain.value,AC.currentTime);master.gain.linearRampToValueAtTime(v,AC.currentTime+.6);}}
 function showPop(t){popText.innerHTML=t;pop.classList.add('show');duck(.3);}
 function hidePop(){pop.classList.remove('show');duck(.85);}
 document.getElementById('cup').onclick=()=>showPop(
@@ -363,10 +293,7 @@ document.getElementById('ticket').onclick=()=>showPop(
  '<div style="margin-top:12px;text-align:left">Когда мы увидимся, я хочу:<br>1. гулять с тобой по снегу и смотреть на синий лёд Байкала;<br>2. фотографироваться вместе и разговаривать до поздней ночи;<br>3. просто сидеть рядом с горячим чаем и никуда не спешить.</div>'+
  '<span class="zh">下次见面想一起做的3件小事：一起雪地散步看贝加尔湖蓝冰、一起拍照聊天到很晚、捧着热茶坐在你身边慢慢聊天。</span>');
 document.getElementById('cassette').onclick=()=>{
- altMode=!altMode;bar=0;
- if(!musicOn)setMusic(true);
- document.getElementById('cassette').classList.toggle('playing',musicOn&&altMode);
- showPop('📻 Эта мелодия напоминает мне о тебе…<br><span class="zh">这首歌让我想起你了。</span>');};
+ showPop('📻 Здесь тихо: только снег за окном, тёплый свет и это письмо для тебя.<br><span class="zh">这里很安静：只有窗外的雪、温暖的光，和这封写给你的信。</span>');};
 document.getElementById('candle').onclick=()=>{const c=document.getElementById('candle');
  if(!c.classList.contains('lit'))matchSound();
  c.classList.add('lit');document.getElementById('scene').classList.add('warm');
