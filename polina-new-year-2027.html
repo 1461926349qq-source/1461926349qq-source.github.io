@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Полина 💌 · С Новым годом!</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{font-family:'PT Serif','Playfair Display',Georgia,'Times New Roman',serif;background:#0b1226;color:#fff;overflow:hidden;height:100dvh;touch-action:pan-y}
+#scene{position:fixed;inset:0;background:linear-gradient(180deg,#0a1128 0%,#16244d 45%,#24365f 75%,#31497a 100%);transition:filter 1.6s}
+#scene.warm{filter:sepia(.42) saturate(1.3) brightness(1.14)}
+#warmGlow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 80%,rgba(255,176,84,0),transparent 60%);transition:background 1.8s;z-index:6}
+#warmGlow.on{background:radial-gradient(ellipse at 50% 80%,rgba(255,176,84,.48),transparent 68%)}
+canvas.fx{position:fixed;inset:0;pointer-events:none}
+#snow{z-index:3}#fireworks{z-index:8}
+#window{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);width:min(92vw,560px);height:min(66dvh,700px);z-index:4}
+.frame{position:absolute;inset:0;border:14px solid #5a4636;border-radius:10px;box-shadow:inset 0 0 0 4px #6b452a,0 24px 60px rgba(0,0,0,.65);background:linear-gradient(180deg,#24406f,#2e4f86 55%,#3d639f);overflow:hidden}
+.frame:before,.frame:after{content:"";position:absolute;background:#4a2f1d;z-index:5;pointer-events:none}
+.frame:before{display:none}
+.frame:after{display:none}
+#city{position:absolute;bottom:0;left:0;width:100%;height:44%;z-index:1;opacity:.85}
+.frame .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,40,80,.28),rgba(20,40,80,.18) 55%,rgba(20,40,80,.34));pointer-events:none}
+.winlight{fill:#ffd98a;opacity:.07;transition:opacity .9s}
+.winlight.lit{opacity:.95}
+#moon{position:absolute;top:6%;right:9%;width:42px;height:42px;border-radius:50%;background:#f7ead0;box-shadow:0 0 34px 12px rgba(247,234,208,.42);z-index:1}
+#letter{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24% 8% 26%;text-align:center;pointer-events:none}
+#letterText{font-size:clamp(19px,5.2vw,27px);line-height:1.95;color:#fff7e6;text-shadow:0 2px 14px rgba(0,0,0,.88),0 0 26px rgba(255,205,130,.35);font-style:italic;letter-spacing:.02em}
+#letterText .hook{font-size:1.08em;white-space:nowrap;color:#fff0b8;font-weight:bold;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 30px rgba(255,205,130,.55)}
+#letterText .sign{font-size:.92em;color:#ffd98a}
+#zhSub{margin-top:14px;font-size:clamp(13px,3.6vw,16px);line-height:1.8;color:rgba(255,243,217,.78);text-shadow:0 2px 10px rgba(0,0,0,.9);opacity:0;transition:opacity .7s;pointer-events:none}
+#zhSub.show{opacity:1}
+#frost{position:absolute;inset:0;z-index:4;touch-action:none;cursor:pointer;transition:opacity 1.6s}
+#frost.dissolve{opacity:0;pointer-events:none}
+#hint{position:absolute;left:50%;top:2%;transform:translateX(-50%);z-index:6;font-size:15px;font-style:italic;color:#fff;background:rgba(13,22,48,.38);padding:4px 12px;border-radius:999px;text-shadow:0 2px 12px rgba(0,0,0,.8);pointer-events:none;transition:opacity .6s;white-space:nowrap;text-align:center}
+#hint small{display:inline;font-size:11px;opacity:.8;margin-left:6px;font-style:normal}
+#sill{position:absolute;left:-4%;right:-4%;bottom:-34px;height:26px;background:linear-gradient(180deg,#8a6f55,#5a4636);border-radius:6px;box-shadow:0 12px 26px rgba(0,0,0,.55);z-index:7}
+.item{position:absolute;bottom:16px;z-index:9;background:rgba(13,22,48,.35);border:1px solid rgba(255,217,138,.35);border-radius:16px;width:58px;height:58px;font-size:34px;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6));transition:transform .25s;line-height:1;padding:2px}
+.item:active{transform:scale(1.18)}
+#cup{left:3%}#ticket{left:27%;font-size:30px}#cassette{left:51%;font-size:32px}#candle{right:3%}
+#candle .flame{display:none}#candle.lit .flame{display:inline}
+#candle.lit{filter:drop-shadow(0 0 20px rgba(255,190,90,.98))}
+#cassette.playing{animation:bob 1.1s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+/* corners */
+.corner{position:fixed;z-index:22;background:rgba(13,22,48,.55);color:rgba(255,233,196,.92);border:1px solid rgba(255,217,138,.38);border-radius:999px;cursor:pointer;backdrop-filter:blur(5px);font-family:Georgia,serif}
+#musicBtn{top:max(12px,env(safe-area-inset-top));right:14px;height:44px;padding:0 14px;font-size:14px;line-height:1}
+#musicBtn.on{color:#ffe9a8;border-color:rgba(255,217,138,.85);box-shadow:0 0 16px rgba(255,205,130,.45)}
+#showAll{top:max(12px,env(safe-area-inset-top));left:14px;padding:9px 13px;font-size:13px;opacity:.82}
+#langBtn{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:22;padding:7px 11px;font-size:12.5px;opacity:.85}
+#saveBtn{position:fixed;bottom:max(66px,calc(env(safe-area-inset-bottom) + 58px));right:14px;left:auto;transform:none;z-index:21;background:linear-gradient(180deg,#b8324a,#8e2138);color:#fff;border:1px solid #ffb3c0;border-radius:999px;padding:10px 20px;font-size:14.5px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.5);display:none;font-family:Georgia,serif;white-space:nowrap}
+#pop{position:fixed;visibility:hidden;left:50%;bottom:88px;transform:translate(-50%,20px);width:min(88vw,430px);max-height:62dvh;overflow:auto;z-index:80;background:rgba(255,248,232,.97);color:#4a2c1a;border-radius:16px;padding:18px 20px;font-size:16px;line-height:1.65;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.35s}
+#pop.show{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+#pop .zh{font-size:.86em;opacity:.75}
+#pop button{margin-top:11px;background:#8e2138;color:#fff;border:none;border-radius:999px;padding:7px 18px;cursor:pointer;font-family:Georgia,serif}
+.ticketCard{border:2px dashed #b98a5a;border-radius:12px;padding:14px 10px;background:#fffdf4;text-align:center}
+.ticketCard .route{font-size:21px;font-weight:bold;letter-spacing:.04em}
+.ticketCard .meta{font-size:14px;opacity:.8;margin-top:5px}
+#finale{position:fixed;left:50%;top:6%;transform:translateX(-50%);z-index:15;text-align:center;opacity:0;transition:opacity 1.3s;pointer-events:none;width:94vw}
+#finale.show{opacity:1}
+#finale h1{font-size:clamp(28px,8vw,44px);color:#ffe9a8;text-shadow:0 0 26px rgba(255,190,90,.9),0 4px 18px rgba(0,0,0,.7)}
+#finale p{margin-top:6px;font-size:clamp(15px,4.4vw,19px);color:#fff3d9;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+#envelopeWrap{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 38%,#27396e,#0a1128 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .9s,transform .9s;touch-action:none}
+#envelopeWrap.gone{opacity:0;transform:scale(1.12);pointer-events:none}
+#envTitle{font-size:clamp(22px,6.5vw,34px);color:#ffe9c4;text-align:center;line-height:1.5;padding:0 20px}
+#envelope{position:relative;width:min(82vw,380px);height:240px;cursor:pointer;animation:float 2.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.envBody{position:absolute;inset:0;background:linear-gradient(160deg,#fdf3dd,#f3dfba);border-radius:12px;box-shadow:0 28px 60px rgba(0,0,0,.6)}
+.envFlap{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,#b8324a,#8e2138);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;transform-origin:top;transition:transform .8s;z-index:3}
+#envelope.open .envFlap{transform:rotateX(180deg)}
+.envLetter{position:absolute;left:6%;right:6%;top:10%;height:82%;background:#fffdf6;border-radius:8px;z-index:2;display:flex;align-items:flex-end;justify-content:center;font-size:21px;line-height:1.55;color:#8e2138;font-style:italic;transition:transform .9s .25s;text-align:center;padding:12px 64px 30px 18px}
+#envelope.open .envLetter{transform:translateY(-58%)}
+.seal{position:absolute;right:14px;bottom:14px;left:auto;top:auto;transform:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#e35a72,#8e2138);z-index:4;display:flex;align-items:center;justify-content:center;font-size:21px;color:#ffe9c4;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#envHint{color:#cdd9ff;font-size:15.5px;text-align:center;padding:0 18px;line-height:1.7}
+
+#fullBtn{left:14px;bottom:max(14px,env(safe-area-inset-bottom));padding:8px 12px;font-size:13px}
+#fullLetter{position:fixed;inset:0;z-index:60;background:rgba(7,12,30,.72);backdrop-filter:blur(6px);display:none;align-items:stretch;justify-content:center;padding:0;touch-action:pan-y}
+#fullLetter.show{display:flex}
+#fullCard{width:min(100vw,640px);height:100dvh;max-height:100dvh;border-radius:0;background:radial-gradient(ellipse at 50% 40%,#fdf6e3,#f3e2c2 78%,#e8d0a8);color:#3d2415;border:1px solid rgba(142,33,56,.35);box-shadow:inset 0 0 60px rgba(160,110,50,.25),0 24px 60px rgba(0,0,0,.6);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden}
+#fullHead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 10px;border-bottom:1px solid rgba(142,33,56,.18)}
+#fullHead b{font-size:18px;color:#8e2138}
+#fullHead button{background:#8e2138;color:#fff;border:none;border-radius:999px;padding:6px 13px;cursor:pointer;font-family:Georgia,serif;margin-left:7px}
+#fullScroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:16px 22px 24px;font-size:17.5px;line-height:1.85;text-align:left}
+#fullScroll p{margin-bottom:18px}
+.chapter p:first-of-type::first-letter{font-size:2.6em;float:left;line-height:.85;padding:4px 10px 0 0;color:#8e2138;font-weight:bold}
+#fullHint{text-align:center;font-size:13px;opacity:.65;padding:0 0 12px}
+
+#expandBtn{position:fixed;left:50%;bottom:max(118px,calc(env(safe-area-inset-bottom) + 110px));transform:translateX(-50%) translateY(16px);z-index:23;background:linear-gradient(180deg,#c73a54,#8e2138);color:#fff7e6;border:1px solid #ffb3c0;border-radius:999px;padding:13px 28px;font-size:17px;font-family:Georgia,serif;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 22px rgba(255,180,90,.35);opacity:0;pointer-events:none;transition:.6s;white-space:nowrap}
+#expandBtn.show{opacity:1!important;pointer-events:auto;transform:translateX(-50%) translateY(0)!important}
+#fullCard{width:min(100vw,640px)}
+#fullScroll{font-size:17.5px;line-height:1.85;padding:8px 24px 28px}
+.chapterNav{position:sticky;top:0;background:linear-gradient(180deg,#fffaf0,#fdf0d8);padding:10px 0 9px;display:flex;gap:7px;flex-wrap:wrap;z-index:2;border-bottom:1px solid rgba(142,33,56,.16);margin-bottom:14px}
+.chapterNav a{font-size:13px;color:#8e2138;border:1px solid rgba(142,33,56,.4);border-radius:999px;padding:5px 10px;text-decoration:none;background:rgba(255,255,255,.55)}
+.chapter{scroll-margin-top:64px;margin-bottom:26px}
+.chapter h3{color:#8e2138;font-size:19px;margin:18px 0 10px;text-align:center}
+.quoteLine{border-left:4px solid #d98a4a;background:rgba(255,217,138,.28);padding:12px 16px;margin:18px 4px;font-style:italic;font-size:19px;line-height:1.7;color:#7a3b16;border-radius:0 12px 12px 0}
+.divert{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 6px}
+.divert button{border:1px solid rgba(142,33,56,.35);background:linear-gradient(160deg,#fffdf6,#f7e3c2);border-radius:14px;padding:16px 10px;font-family:Georgia,serif;font-size:16.5px;color:#6b3418;cursor:pointer;line-height:1.5}
+#readEnd{text-align:center;font-size:21px;color:#8e2138;font-style:italic;padding:20px 0 8px;opacity:.35;transition:opacity .8s}
+#readEnd.lit{opacity:1}
+</style></head><body>
+<div id="scene"></div>
+<canvas id="snow" class="fx"></canvas>
+<div id="window">
+  <div class="frame" id="frame">
+    <div id="moon"></div>
+    <div class="shade"></div><svg id="city" viewBox="0 0 560 300" preserveAspectRatio="none"></svg>
+    <div id="letter">
+      <div id="letterText"><span class="hook">С Новым годом, Полина! ❄️</span><br>Снег за окном, а в сердце тепло.<br><span class="sign">— это письмо для тебя</span></div>
+<div id="zhSub">新年快乐，Полина！窗外有雪，心里温暖。这封信是写给你的。</div>
+    </div>
+    <canvas id="frost"></canvas>
+    <div id="hint">Протри стекло<small>✦ 用手指擦开</small></div>
+  </div>
+  <div id="sill"></div>
+  <button class="item" id="cup" title="вино и ванна" aria-label="вино и ванна" style="width:76px;font-size:27px;letter-spacing:-4px">🍷🛁</button>
+  <button class="item" id="ticket" title="билет" aria-label="билет">🎟️</button>
+  <button class="item" id="cassette" title="тишина" aria-label="тишина">📻</button>
+  <button class="item" id="candle" title="свеча" aria-label="свеча"><span class="flame">🔥</span>🕯️</button>
+</div>
+<div id="warmGlow"></div>
+<canvas id="fireworks" class="fx"></canvas>
+<div id="finale"><h1 id="finaleTitle">С Новым годом!</h1><p id="finaleSub">Полина, пусть новый год будет тёплым, как свет в этом окне. ❄️</p></div>
+<button class="corner" id="showAll">Показать всё</button><button class="corner" id="refog" style="top:max(60px,calc(env(safe-area-inset-top) + 52px));left:14px;padding:8px 12px;font-size:13px">🌫 Ещё раз · 再起一层雾</button><div id="tz" style="position:fixed;top:max(108px,calc(env(safe-area-inset-top) + 100px));left:16px;z-index:20;font-size:11.5px;color:rgba(205,217,255,.75)"></div>
+<button class="corner" id="musicBtn" aria-label="звук">♪ Debussy · Clair de lune</button><audio id="bgMusic" src="https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg.mp3" preload="auto" loop playsinline webkit-playsinline></audio>
+<button class="corner" id="langBtn">RU / 中文</button>
+<button id="saveBtn">💌 Сохранить открытку · 保存明信片</button>
+<div id="pop"><button id="popClose" aria-label="закрыть" style="position:absolute;top:8px;right:10px;background:none;color:#8e2138;font-size:20px;padding:2px 8px;margin:0">✕</button><div id="popText"></div><button onclick="hidePop()">хорошо</button></div>
+
+
+<button id="expandBtn">✉️ Открыть письмо · 展开完整信件</button>
+<button class="corner" id="fullBtn">📜 Всё письмо</button>
+<div id="fullLetter"><div id="fullCard">
+<div id="fullHead"><b>💌 Полина</b><span><button id="fullLang">中文</button><button id="fullClose">✕</button></span></div>
+<div id="fullScroll"><div id="fullRu"><div class="chapterNav"><a href="#ru-ch1">I · Куранты и расстояние</a><a href="#ru-ch2">II · Встреча с тобой</a><a href="#ru-ch3">III · Пожелания тебе</a><a href="#ru-ch4">IV · Ухань и будущее</a></div><section class="chapter" id="ru-ch1"><h3>I · Куранты и расстояние</h3><p>Дорогая Полина, с Новым годом! Когда зазвучали новогодние куранты, а за окном были огни и фейерверки, первым человеком, о котором я подумал, была ты.</p><p>Это наш первый Новый год вместе, и для меня он особенно важен. Хотя ты сейчас вернулась в Иркутск, и между нами далёкая дорога, снежные горы и холодная зима, и мы не можем, как другие, стоять рядом и держаться за руки, я совсем не чувствую, что мы далеко.</p><p>Потому что каждый раз, когда я думаю о тебе, у меня становится тепло на сердце, как будто ты рядом со мной и с улыбкой смотришь на меня.</p></section><section class="chapter" id="ru-ch2"><h3>II · Встреча с тобой</h3><p>Спасибо тебе, Полина, спасибо, что ты вошла в мою жизнь. Раньше мои дни были обычными, я всё время был занят, и в сердце как будто чего-то не хватало.</p><p>Только встретив тебя, я понял, что один человек действительно может осветить мир другого человека. Твоя улыбка делает меня счастливым, твой голос успокаивает меня, а твоя доброта и нежность заставляют меня становиться лучше.</p><p>Мне нравятся твои глаза, мне нравится, как ты серьёзно разговариваешь, мне нравится, какая ты милая и иногда с маленьким характером. Мне нравится всё в тебе, и я храню это в своём сердце.</p></section><section class="chapter" id="ru-ch3"><h3>III · Пожелания тебе</h3><p>В новом году у меня много-много желаний, но самое первое из них всегда одно — чтобы у тебя всё было хорошо. Я желаю тебе крепкого здоровья, чтобы ты не болела и тебе не было тяжело.</p><p>Я желаю, чтобы ты каждый день была радостной, чтобы улыбок у тебя было больше, чем слёз. Я желаю, чтобы учёба у тебя шла легко и успешно, чтобы всё, что ты учишь, у тебя получалось, чтобы экзамены проходили спокойно и хорошо, чтобы учителя и одноклассники рядом с тобой были добрыми людьми, а все твои старания возвращались к тебе добром.</p><p>Я желаю, чтобы все твои желания постепенно сбывались: чтобы ты могла поехать туда, куда хочешь, сделать то, что хочешь, и увидеть тех, кого хочешь увидеть.</p></section><section class="chapter" id="ru-ch4"><h3>IV · Ухань и будущее</h3><p>Я также надеюсь, что в новом году мы будем видеться чаще. Когда ты приедешь в Ухань, мы будем медленно гулять по заснеженным улицам, вместе смотреть на ночную Янцзы и огни города, фотографироваться, разговаривать до поздней ночи и превращать обычные дни в такие, которые хочется помнить.</p><p>Я буду ещё больше работать, ещё больше стараться зарабатывать и становиться надёжнее, потому что я хочу дать тебе спокойную жизнь.</p><p>Я хочу, чтобы, когда ты устанешь, у тебя было плечо, на которое можно опереться, когда тебе грустно — человек, который тебя утешит, а когда ты счастлива — человек, который смеётся вместе с тобой. Полина, что бы ни случилось в будущем, я хочу быть рядом с тобой.</p><p>Когда мы далеко, я буду разговаривать с тобой; когда ты устанешь от учёбы, я выслушаю тебя; когда ты будешь счастлива, я буду счастлив ещё больше, чем ты.</p><div class="quoteLine">Тебе не нужно нести всё одной, у тебя есть я.</div><p>С Новым годом, моя Полина, моя девочка! Пусть в новом году ты скорее приедешь в Ухань, и мы снова будем смотреть на ночной город и Янцзы рядом друг с другом, а моё сердце навсегда останется рядом с тобой.</p><p>Пусть мы станем ещё ближе и ещё счастливее, год за годом, и всегда идём дальше вместе.</p></section></div><div id="fullZh" style="display:none"><div class="chapterNav"><a href="#zh-ch1">I · 钟声与距离</a><a href="#zh-ch2">II · 遇见你</a><a href="#zh-ch3">III · 给你的新年愿望</a><a href="#zh-ch4">IV · 武汉与未来</a></div><section class="chapter" id="zh-ch1"><h3>I · 钟声与距离</h3><p>亲爱的 Полина，新年快乐！当新年的钟声响起，窗外都是灯光和烟火的时候，我第一个想到的人，就是你。这是我和你一起迎接的第一个新年，对我来说特别重要。虽然你现在回到了伊尔库茨克，我们之间隔着很远的路，隔着雪山和寒冬，不能像别人一样手牵手站在彼此身边，但我一点也不觉得我们远。因为每一次想起你，我都觉得心里暖暖的，就好像你就在我旁边，笑着看着我。</p></section><section class="chapter" id="zh-ch2"><h3>II · 遇见你</h3><p>谢谢你，Полина，谢谢你走进我的生活。以前我的日子很普通，每天忙忙碌碌，心里总觉得少了点什么。自从遇见你，我才知道，原来一个人真的可以让另一个人的世界亮起来。你的笑容让我开心，你的声音让我安心，你的善良和温柔让我想变得更好。我喜欢你的眼睛，喜欢你认真说话的样子，喜欢你可爱又有点小脾气的样子，你的每一个样子我都喜欢，都记在心里。</p></section><section class="chapter" id="zh-ch3"><h3>III · 给你的新年愿望</h3><p>新的一年，我有好多好多愿望，但排在最前面的，永远是希望你好。我希望你身体健康，不生病，不难受；我希望你每天开心，笑容比眼泪多；我希望你学习顺利，学的东西都能学会，考试都能顺顺利利，遇到的老师和同学都是好人，付出的努力都有回报；我希望你所有的愿望都能慢慢实现，想去的地方能去，想做的事能做，想见的人能见。</p></section><section class="chapter" id="zh-ch4"><h3>IV · 武汉与未来</h3><p>我也希望新的一年，我们能见面更多次。你来武汉的时候，我们一起在下雪的街上慢慢散步，一起看长江夜景和城市灯光，一起拍照，一起聊天聊到很晚，一起把平凡的日子过成值得记住的样子。我会更努力工作，更努力赚钱，更努力让自己变得可靠，因为我想给你安稳的生活，想在你累的时候有肩膀靠，想在你难过的时候有人哄，想在你开心的时候陪你一起笑。Полина，不管以后遇到什么，我都想陪着你。距离远的时候，我陪你聊天；你学习累的时候，我听你说话；你开心的时候，我比你还开心。</p><div class="quoteLine">你不用一个人扛所有事情，你有我。</div><p>新年快乐，我的 Полина，我的女孩。愿新的一年你早点来武汉，我们再一起看城市夜景和长江，而我的心，永远在你身边。愿我们越来越亲近，越来越幸福，一年又一年，一直走下去。</p></section></div><div class="divert"><button id="cardBaikal">🌃 Ухань<br><span style="font-size:.82em;opacity:.75">Янцзы и ночной город</span></button><button id="cardDinner">🚶 Прогулка вместе<br><span style="font-size:.82em;opacity:.75">снег, Ухань и мы</span></button></div><div id="readEnd">С Новым годом, моя Полина! ❄️</div></div><div id="fullHint">листай вниз ↓ · 向下滑动阅读</div>
+</div></div>
+<div id="envelopeWrap">
+  <div id="envTitle">Полина 💌<br><span style="font-size:.62em;color:#cdd9ff">письмо в зимнюю ночь · 冬夜里的一封信</span></div>
+  <div id="envelope">
+    <div class="envBody"></div>
+    <div class="envLetter">С Новым годом,<br>Полина! ❄️</div>
+    <div class="envFlap"></div>
+    <div class="seal">❄</div>
+  </div>
+  <div id="envHint">нажми на конверт · 点击信封打开<br><span style="font-size:.88em;opacity:.8">♪ Debussy — Clair de lune · нажми звук или протри стекло</span></div>
+</div>
+
+<script>
+/* ---------- language subtitle ---------- */
+let zhOn=false;
+document.getElementById('langBtn').onclick=()=>{zhOn=!zhOn;document.getElementById('zhSub').classList.toggle('show',zhOn);if(typeof fullZh!=='undefined'&&fullZh!==zhOn)document.getElementById('fullLang').click();};
+
+/* ---------- city lights ---------- */
+const city=document.getElementById('city');let svg='',x=0;const lights=[];
+while(x<560){const w=34+Math.random()*52,h=90+Math.random()*180;
+ svg+='<rect x="'+x+'" y="'+(300-h)+'" width="'+w+'" height="'+h+'" fill="#0d1836"/>';
+ for(let wy=300-h+14;wy<282;wy+=20)for(let wx=x+7;wx<x+w-9;wx+=16){const id='wl'+lights.length;lights.push(id);
+  svg+='<rect id="'+id+'" class="winlight" x="'+wx+'" y="'+wy+'" width="8" height="11" rx="1"/>';}
+ x+=w+4;}
+city.innerHTML=svg;
+function lightUp(n){for(let i=0;i<n&&i<lights.length;i++){const el=document.getElementById(lights[Math.floor(i*lights.length/Math.max(n,1))]);if(el)el.classList.add('lit');}}
+
+/* ---------- snow & fireworks canvases ---------- */
+const sc=document.getElementById('snow'),sx=sc.getContext('2d');
+const fc=document.getElementById('fireworks'),fx=fc.getContext('2d');
+function sizeFx(){[sc,fc].forEach(c=>{c.width=innerWidth;c.height=innerHeight;});}
+sizeFx();
+let flakes=[];for(let i=0;i<140;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.5,s:.35+Math.random()*1,d:Math.random()*6.28});
+(function snowLoop(t){sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle='rgba(255,255,255,.9)';
+ flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/1400+f.d)*.4;if(f.y>sc.height){f.y=-4;f.x=Math.random()*sc.width;}
+  sx.beginPath();sx.arc(f.x,f.y,f.r,0,6.29);sx.fill();});
+ requestAnimationFrame(snowLoop);})(0);
+let parts=[];
+function burst(big){const colors=['#ffd98a','#ff8fa8','#9fd0ff','#c4a8ff','#a8ffc9','#fff3d9'];
+ const c=colors[Math.floor(Math.random()*colors.length)],n=big?95:48;
+ const bx=Math.random()*fc.width,by=fc.height*(.13+Math.random()*.3);
+ for(let i=0;i<n;i++){const a=Math.random()*6.29,v=(big?2:1.3)+Math.random()*(big?4:2.6);
+  parts.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c});}
+ distantBoom();}
+(function fwLoop(){fx.clearRect(0,0,fc.width,fc.height);fx.globalCompositeOperation='lighter';
+ parts=parts.filter(p=>p.life>0);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.033;p.vx*=.985;p.life-=.011;
+  fx.globalAlpha=Math.max(p.life,0);fx.fillStyle=p.c;fx.beginPath();fx.arc(p.x,p.y,2,0,6.29);fx.fill();});
+ fx.globalAlpha=1;requestAnimationFrame(fwLoop);})();
+
+/* Claude Debussy Clair de lune (Suite bergamasque), piano recording by Laurens Goedhart (2011), CC BY 3.0 via Wikimedia Commons https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg ; composition public domain. */
+const SERENADE_SRC='https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg.mp3';
+let musicEl=null,musicFade=null,AC=null,master=null,soundOn=false,wantMusic=true,userPaused=false;
+function ensureMusic(){if(!musicEl){musicEl=document.getElementById('bgMusic');musicEl.loop=true;musicEl.preload='auto';musicEl.volume=.05;
+ musicEl.addEventListener('playing',updateMusicBtn);musicEl.addEventListener('pause',updateMusicBtn);
+ musicEl.addEventListener('error',()=>{const mb=document.getElementById('musicBtn');mb.textContent='⚠ ♪ 点我播放音乐';mb.classList.remove('on');});
+ try{musicEl.load();}catch(e){}}return musicEl;}
+function updateMusicBtn(){const m=ensureMusic(),mb=document.getElementById('musicBtn'),playing=!m.paused&&!m.ended;
+ soundOn=playing;mb.classList.toggle('on',playing);
+ mb.textContent=playing?'❚❚ ♪ Debussy · Clair de lune':'▶ ♪ Debussy · Clair de lune';}
+function fadeMusic(to,ms){const m=ensureMusic();clearInterval(musicFade);const from=m.volume,t0=Date.now();
+ musicFade=setInterval(()=>{const k=Math.min((Date.now()-t0)/ms,1);try{m.volume=Math.max(0,Math.min(1,from+(to-from)*k));}catch(e){}
+ if(k>=1){clearInterval(musicFade);if(to===0)m.pause();updateMusicBtn();}},50);}
+function ensureAudio(){if(AC){if(AC.state==='suspended')AC.resume();return true;}
+ try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;master.connect(AC.destination);return true;}catch(e){return false;}}
+function playMusic(){wantMusic=true;ensureAudio();const m=ensureMusic();if(m.paused){try{m.volume=.05;}catch(e){}}
+ const pr=m.play();if(pr&&pr.then)pr.then(()=>{fadeMusic(.32,2200);updateMusicBtn();}).catch(()=>{updateMusicBtn();
+  const mb=document.getElementById('musicBtn');mb.textContent='▶ ♪ 点一下播放音乐';});
+ else fadeMusic(.32,2200);
+ if(AC&&master){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setValueAtTime(master.gain.value,AC.currentTime);master.gain.linearRampToValueAtTime(.85,AC.currentTime+.5);}}
+function setSound(on){if(on){userPaused=false;playMusic();}else{userPaused=true;wantMusic=false;fadeMusic(0,700);
+ if(AC&&master){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setValueAtTime(master.gain.value,AC.currentTime);master.gain.linearRampToValueAtTime(0,AC.currentTime+.4);}}
+ setTimeout(updateMusicBtn,80);}
+document.getElementById('musicBtn').onclick=e=>{e.stopPropagation();const m=ensureMusic();setSound(m.paused);};
+/* autoplay: load + WeChat bridge + first touch anywhere */
+ensureMusic();playMusic();
+document.addEventListener('WeixinJSBridgeReady',()=>{if(!userPaused)playMusic();},false);
+if(window.WeixinJSBridge)playMusic();
+['pointerdown','touchstart','click'].forEach(ev=>document.addEventListener(ev,()=>{if(wantMusic&&!userPaused&&ensureMusic().paused)playMusic();},{passive:true}));
+function noiseBurst(dur,freqFrom,freqTo,vol,type){if(!soundOn||!AC)return;
+ const len=Math.floor(AC.sampleRate*dur),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ const src=AC.createBufferSource();src.buffer=buf;
+ const f=AC.createBiquadFilter();f.type=type||'bandpass';f.Q.value=.8;
+ const t=AC.currentTime;f.frequency.setValueAtTime(freqFrom,t);
+ f.frequency.exponentialRampToValueAtTime(Math.max(freqTo,30),t+dur);
+ const g=AC.createGain();g.gain.setValueAtTime(vol,t);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ src.connect(f);f.connect(g);g.connect(master);src.start();}
+let lastWipeSnd=0;
+function wipeSound(){const n=Date.now();if(n-lastWipeSnd<190)return;lastWipeSnd=n;
+ noiseBurst(.16,2600,1500,.018,'bandpass');}
+function matchSound(){noiseBurst(.34,3400,700,.05,'highpass');
+ setTimeout(()=>noiseBurst(.5,900,420,.02,'lowpass'),120);}
+function distantBoom(){if(!soundOn||!AC)return;
+ const t=AC.currentTime+.18,o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+ o.type='sine';o.frequency.setValueAtTime(96,t);o.frequency.exponentialRampToValueAtTime(42,t+.7);
+ f.type='lowpass';f.frequency.value=240;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.06);
+ g.gain.exponentialRampToValueAtTime(.0001,t+.85);
+ o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.9);
+ noiseBurst(.5,300,90,.012,'lowpass');}
+
+/* ---------- envelope (silent by default) ---------- */
+let opened=false;
+document.getElementById('envelope').onclick=()=>{if(!userPaused)playMusic();if(opened)return;opened=true;
+ document.getElementById('envelope').classList.add('open');
+ setTimeout(()=>{document.getElementById('envelopeWrap').classList.add('gone');
+  for(let i=0;i<5;i++)setTimeout(()=>burst(true),i*380);},950);};
+
+/* ---------- frost wipe ---------- */
+const frost=document.getElementById('frost'),fr=frost.getContext('2d'),frame=document.getElementById('frame');
+let wiping=false,wiped=0,finaleDone=false,dissolved=false,startedWipe=false;
+function initFrost(){const r=frame.getBoundingClientRect();frost.width=r.width;frost.height=r.height;
+ const g=fr.createLinearGradient(0,0,0,frost.height);
+ g.addColorStop(0,'rgba(222,236,252,.92)');g.addColorStop(.5,'rgba(202,222,246,.90)');g.addColorStop(1,'rgba(184,208,240,.92)');
+ fr.globalCompositeOperation='source-over';fr.fillStyle=g;fr.fillRect(0,0,frost.width,frost.height);
+ for(let i=0;i<850;i++){fr.fillStyle='rgba(255,255,255,'+(Math.random()*.5)+')';
+  fr.beginPath();fr.arc(Math.random()*frost.width,Math.random()*frost.height,Math.random()*2.2,0,6.29);fr.fill();}
+ for(let i=0;i<42;i++){const cx=Math.random()*frost.width,cy=Math.random()*frost.height;
+  fr.strokeStyle='rgba(255,255,255,.55)';fr.lineWidth=1;
+  for(let k=0;k<6;k++){const a=k*1.047;fr.beginPath();fr.moveTo(cx,cy);fr.lineTo(cx+Math.cos(a)*9,cy+Math.sin(a)*9);fr.stroke();}}
+ fr.globalCompositeOperation='destination-out';}
+initFrost();
+addEventListener('resize',()=>{sizeFx();if(!dissolved&&wiped<.05)initFrost();});
+let lastWipe=null;
+function wipeAt(e){const r=frost.getBoundingClientRect();
+ const cx=e.clientX-r.left,cy=e.clientY-r.top,rad=Math.max(r.width,r.height)*.075;
+ fr.globalCompositeOperation='destination-out';
+ const pts=lastWipe?Math.max(1,Math.ceil(Math.hypot(cx-lastWipe.x,cy-lastWipe.y)/8)):1;
+ for(let i=0;i<=pts;i++){const x=lastWipe?lastWipe.x+(cx-lastWipe.x)*i/pts:cx,y=lastWipe?lastWipe.y+(cy-lastWipe.y)*i/pts:cy;
+  const g=fr.createRadialGradient(x,y,0,x,y,rad);
+  g.addColorStop(0,'rgba(255,255,255,.88)');g.addColorStop(.42,'rgba(255,255,255,.42)');g.addColorStop(.74,'rgba(255,255,255,.16)');g.addColorStop(1,'rgba(255,255,255,0)');
+  fr.fillStyle=g;fr.beginPath();fr.arc(x,y,rad,0,6.29);fr.fill();}
+ lastWipe={x:cx,y:cy};
+ document.getElementById('hint').style.opacity=0;wipeSound();checkProgress();}
+let lastCheck=0;
+function checkProgress(){const now=Date.now();if(now-lastCheck<420)return;lastCheck=now;
+ try{const d=fr.getImageData(0,0,frost.width,frost.height).data;let clear=0,total=0;
+  for(let i=3;i<d.length;i+=64){total++;if(d[i]<40)clear++;}
+  wiped=clear/total;}catch(_){wiped=Math.min(wiped+.04,1);}
+ lightUp(Math.floor(wiped*lights.length));
+ if(wiped>.3)document.getElementById('saveBtn').style.display='block';
+ if(wiped>=.55&&!dissolved)dissolveAll();}
+function dissolveAll(){if(dissolved)return;dissolved=true;
+ frost.classList.add('dissolve');document.getElementById('hint').style.opacity=0;document.getElementById('expandBtn').classList.add('show');
+ lightUp(lights.length);document.getElementById('saveBtn').style.display='block';
+ setTimeout(doFinale,650);}
+document.getElementById('showAll').onclick=()=>{dissolveAll();};
+document.getElementById('refog').onclick=()=>{dissolved=false;wiped=0;frost.style.display='block';frost.classList.remove('dissolve');initFrost();document.getElementById('hint').style.opacity=1;document.getElementById('expandBtn').classList.remove('show');};
+(function(){function tz(){try{const f=z=>new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());document.getElementById('tz').textContent='Иркутск '+f('Asia/Irkutsk')+' · 北京 '+f('Asia/Shanghai');}catch(_){}}tz();setInterval(tz,60000);})();
+frost.addEventListener('pointerdown',e=>{e.preventDefault();wiping=true;
+ try{frost.setPointerCapture(e.pointerId);}catch(_){}
+ if(!startedWipe){startedWipe=true;if(!soundOn)setSound(true);}
+ wipeAt(e);});
+frost.addEventListener('pointermove',e=>{if(wiping){e.preventDefault();wipeAt(e);}});
+addEventListener('pointerup',()=>{wiping=false;lastWipe=null;});
+addEventListener('pointercancel',()=>{wiping=false;lastWipe=null;});
+document.addEventListener('touchmove',e=>{if(e.target===frost)e.preventDefault();},{passive:false});
+
+function doFinale(){if(finaleDone)return;finaleDone=true;
+ document.getElementById('finale').classList.add('show');
+ document.getElementById('saveBtn').style.display='block';lightUp(lights.length);
+ for(let i=0;i<7;i++)setTimeout(()=>burst(true),i*460);}
+
+/* ---------- windowsill: private corner ---------- */
+const pop=document.getElementById('pop'),popText=document.getElementById('popText');
+function duck(v){if(soundOn)fadeMusic(v<.5?.14:.32,700);if(AC&&master&&soundOn){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setValueAtTime(master.gain.value,AC.currentTime);master.gain.linearRampToValueAtTime(v,AC.currentTime+.6);}}
+function showPop(t){popText.innerHTML=t;pop.classList.add('show');duck(.3);}
+function hidePop(){pop.classList.remove('show');duck(.85);}
+document.getElementById('popClose').onclick=e=>{e.stopPropagation();hidePop();};
+document.addEventListener('pointerdown',e=>{if(pop.classList.contains('show')&&!pop.contains(e.target)&&!e.target.closest('.item'))hidePop();});
+document.getElementById('cup').onclick=e=>{e.stopPropagation();showPop(
+ '🍷🛁 Помнишь тот вечер в Ухане? Мы пили вино и смотрели на ночной город, а рядом были ванна, тёплый пар и твой смех. Ты была рядом — и весь город за окном казался тихим и тёплым. Я до сих пор улыбаюсь, когда вспоминаю тот вечер.<br><span class="zh">还记得武汉那个晚上吗？喝着酒，看着城市的夜景，还有浴缸边的水汽和笑声，你就在旁边。窗外整座城市都变得安静又温暖。想到那个晚上，我还是会忍不住笑。</span>');};
+document.getElementById('ticket').onclick=()=>showPop(
+ '<div class="ticketCard"><div style="font-size:13px;letter-spacing:.18em;opacity:.65">БИЛЕТ В СЛЕДУЮЩУЮ ВСТРЕЧУ</div>'+
+ '<div class="route">Иркутск ✈ Ухань</div>'+
+ '<div class="meta">Irkutsk → Wuhan · 2027 · Soon</div>'+
+ '<div class="meta">пассажир: Полина · место: рядом со мной</div></div>'+
+ '<div style="margin-top:12px;text-align:left">Когда ты приедешь в Ухань, я хочу вместе с тобой:<br>1. запускать фейерверки;<br>2. гулять по городу и смотреть на ночную Янцзы;<br>3. путешествовать;<br>4. кататься на лыжах;<br>5. отдыхать в горячих источниках.</div>'+
+ '<span class="zh">你来武汉，下次见面想一起做的事：放烟花、散步看长江夜景、旅游、滑雪、泡温泉。</span>');
+document.getElementById('cassette').onclick=()=>{
+ showPop('📻 ♪ Claude Debussy — Clair de lune<br><span style="font-size:.82em;opacity:.75">Piano: Laurens Goedhart · CC BY 3.0 · Wikimedia Commons</span><br><span class="zh">德彪西《月光》钢琴版</span>');};
+document.getElementById('candle').onclick=()=>{const c=document.getElementById('candle');
+ if(!c.classList.contains('lit'))matchSound();
+ c.classList.add('lit');document.getElementById('scene').classList.add('warm');
+ document.getElementById('warmGlow').classList.add('on');doFinale();
+ showPop('🕯️ Пусть в новом году у тебя всегда будет тёплый свет — и человек, который его для тебя зажигает.<br><span class="zh">愿新的一年你身边永远有温暖的光，也有一个为你点亮它的人。</span>');};
+
+
+let fullZh=false;
+document.getElementById('fullBtn').onclick=()=>{document.getElementById('fullLetter').classList.add('show');document.getElementById('fullScroll').scrollTop=0;};
+document.getElementById('fullClose').onclick=()=>document.getElementById('fullLetter').classList.remove('show');
+document.getElementById('fullLetter').addEventListener('click',e=>{if(e.target.id==='fullLetter')e.currentTarget.classList.remove('show');});
+document.getElementById('fullLang').onclick=e=>{fullZh=!fullZh;
+ document.getElementById('fullRu').style.display=fullZh?'none':'block';
+ document.getElementById('fullZh').style.display=fullZh?'block':'none';
+ e.target.textContent=fullZh?'Русский':'中文';
+ document.getElementById('fullScroll').scrollTop=0;};
+
+
+document.querySelectorAll('.chapterNav a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+document.getElementById('expandBtn').onclick=()=>document.getElementById('fullBtn').click();
+document.getElementById('cardBaikal').onclick=()=>showPop('🌃 Когда ты приедешь в Ухань, мы будем смотреть на ночную Янцзы и огни города. Я очень хочу снова стоять рядом с тобой и держать тебя за руку.<br><span class="zh">你来武汉的时候，我们一起看长江夜景和城市灯光。我好想再站在你身边，牵着你的手。</span>');
+document.getElementById('cardDinner').onclick=()=>showPop('🚶 Я хочу гулять с тобой по заснеженному Уханю, смотреть на ночную Янцзы и держать тебя за руку.<br><span class="zh">我想和你在武汉下雪的街上散步，看长江夜景，牵着你的手。</span>');
+let readEndDone=false;
+document.getElementById('fullScroll').addEventListener('scroll',e=>{const el=e.target;
+ if(el.scrollTop+el.clientHeight>=el.scrollHeight-36&&!readEndDone){readEndDone=true;
+  document.getElementById('readEnd').classList.add('lit');
+  document.getElementById('finaleTitle').textContent='С Новым годом, моя Полина!';
+  doFinale();for(let i=0;i<5;i++)setTimeout(()=>burst(false),i*520);}});
+
+/* ---------- postcard ---------- */
+document.getElementById('saveBtn').onclick=()=>{const c=document.createElement('canvas');c.width=900;c.height=1200;const g=c.getContext('2d');
+ const grad=g.createLinearGradient(0,0,0,1200);grad.addColorStop(0,'#0a1128');grad.addColorStop(.6,'#1d3263');grad.addColorStop(1,'#31497a');
+ g.fillStyle=grad;g.fillRect(0,0,900,1200);
+ g.fillStyle='#f7ead0';g.beginPath();g.arc(740,150,44,0,6.29);g.fill();
+ for(let i=0;i<240;i++){g.fillStyle='rgba(255,255,255,'+(.35+Math.random()*.65)+')';
+  g.beginPath();g.arc(Math.random()*900,Math.random()*1200,1+Math.random()*2.6,0,6.29);g.fill();}
+ let bx=0;while(bx<900){const w=60+Math.random()*90,h=170+Math.random()*290;g.fillStyle='#0d1836';g.fillRect(bx,1200-h,w,h);
+  for(let wy=1200-h+24;wy<1160;wy+=38)for(let wx=bx+12;wx<bx+w-18;wx+=30){
+   g.fillStyle=Math.random()>.35?'rgba(255,217,138,.95)':'rgba(255,217,138,.16)';g.fillRect(wx,wy,14,19);}
+  bx+=w+7;}
+ g.strokeStyle='#6b452a';g.lineWidth=26;g.strokeRect(48,90,804,900);
+ g.textAlign='center';g.fillStyle='#ffe9a8';g.font='italic bold 62px Georgia';g.fillText('С Новым годом!',450,225);
+ g.fillStyle='#fff7e6';g.font='italic 38px Georgia';
+ ['Полина, снег за окном стих…','Загляни — я написал тебе на стекле.','Спасибо за твою улыбку в этом году,','за тепло, от которого тает любой мороз.','Пусть учёба идёт легко,','а желания сбываются.','Я рядом. Всегда.','','— твой Хуандзин · 2027 ❄️']
+ .forEach((l,i)=>g.fillText(l,450,345+i*58));
+ g.font='italic 30px Georgia';g.fillStyle='#cdd9ff';g.fillText('зимняя ночь · Полина',450,1120);
+ const a=document.createElement('a');a.download='polina-new-year-postcard.png';a.href=c.toDataURL('image/png');a.click();};
+</script></body></html>
