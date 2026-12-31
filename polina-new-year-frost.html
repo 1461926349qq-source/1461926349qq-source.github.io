@@ -13,25 +13,25 @@ body{font-family:'PT Serif','Playfair Display',Georgia,'Times New Roman',serif;b
 canvas.fx{position:fixed;inset:0;pointer-events:none}
 #snow{z-index:3}#fireworks{z-index:8}
 #window{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);width:min(92vw,560px);height:min(66dvh,700px);z-index:4}
-.frame{position:absolute;inset:0;border:14px solid #5a4636;border-radius:10px;box-shadow:inset 0 0 0 4px #6b452a,0 24px 60px rgba(0,0,0,.65);background:linear-gradient(180deg,#101d42,#1d3263 60%,#2a447c);overflow:hidden}
+.frame{position:absolute;inset:0;border:14px solid #5a4636;border-radius:10px;box-shadow:inset 0 0 0 4px #6b452a,0 24px 60px rgba(0,0,0,.65);background:linear-gradient(180deg,#24406f,#2e4f86 55%,#3d639f);overflow:hidden}
 .frame:before,.frame:after{content:"";position:absolute;background:#4a2f1d;z-index:5;pointer-events:none}
 .frame:before{display:none}
 .frame:after{display:none}
-#city{position:absolute;bottom:0;left:0;width:100%;height:44%;z-index:1;opacity:.55}
-.frame .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,18,36,.72),rgba(10,18,36,.55) 55%,rgba(10,18,36,.78));pointer-events:none}
+#city{position:absolute;bottom:0;left:0;width:100%;height:44%;z-index:1;opacity:.85}
+.frame .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,40,80,.28),rgba(20,40,80,.18) 55%,rgba(20,40,80,.34));pointer-events:none}
 .winlight{fill:#ffd98a;opacity:.07;transition:opacity .9s}
 .winlight.lit{opacity:.95}
 #moon{position:absolute;top:6%;right:9%;width:42px;height:42px;border-radius:50%;background:#f7ead0;box-shadow:0 0 34px 12px rgba(247,234,208,.42);z-index:1}
-#letter{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24% 8% 26%;text-align:center;pointer-events:none}
+#letter{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24% 8% 26%;text-align:center;pointer-events:none}
 #letterText{font-size:clamp(19px,5.2vw,27px);line-height:1.95;color:#fff7e6;text-shadow:0 2px 14px rgba(0,0,0,.88),0 0 26px rgba(255,205,130,.35);font-style:italic;letter-spacing:.02em}
-#letterText .hook{font-size:1.22em;color:#ffe9a8}
+#letterText .hook{font-size:1.08em;white-space:nowrap;color:#fff0b8;font-weight:bold;text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 30px rgba(255,205,130,.55)}
 #letterText .sign{font-size:.92em;color:#ffd98a}
 #zhSub{margin-top:14px;font-size:clamp(13px,3.6vw,16px);line-height:1.8;color:rgba(255,243,217,.78);text-shadow:0 2px 10px rgba(0,0,0,.9);opacity:0;transition:opacity .7s;pointer-events:none}
 #zhSub.show{opacity:1}
 #frost{position:absolute;inset:0;z-index:4;touch-action:none;cursor:pointer;transition:opacity 1.6s}
 #frost.dissolve{opacity:0;pointer-events:none}
-#hint{position:absolute;left:50%;top:3%;transform:translateX(-50%);z-index:6;font-size:clamp(20px,5.6vw,28px);font-style:italic;color:#fff;background:rgba(13,22,48,.45);padding:6px 16px;border-radius:999px;text-shadow:0 2px 12px rgba(0,0,0,.8);pointer-events:none;transition:opacity .6s;white-space:nowrap;text-align:center}
-#hint small{display:block;font-size:13px;opacity:.85;margin-top:5px;font-style:normal}
+#hint{position:absolute;left:50%;top:2%;transform:translateX(-50%);z-index:6;font-size:15px;font-style:italic;color:#fff;background:rgba(13,22,48,.38);padding:4px 12px;border-radius:999px;text-shadow:0 2px 12px rgba(0,0,0,.8);pointer-events:none;transition:opacity .6s;white-space:nowrap;text-align:center}
+#hint small{display:inline;font-size:11px;opacity:.8;margin-left:6px;font-style:normal}
 #sill{position:absolute;left:-4%;right:-4%;bottom:-34px;height:26px;background:linear-gradient(180deg,#8a6f55,#5a4636);border-radius:6px;box-shadow:0 12px 26px rgba(0,0,0,.55);z-index:7}
 .item{position:absolute;bottom:16px;z-index:9;background:rgba(13,22,48,.35);border:1px solid rgba(255,217,138,.35);border-radius:16px;width:58px;height:58px;font-size:34px;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6));transition:transform .25s;line-height:1;padding:2px}
 .item:active{transform:scale(1.18)}
@@ -47,8 +47,8 @@ canvas.fx{position:fixed;inset:0;pointer-events:none}
 #showAll{top:max(12px,env(safe-area-inset-top));left:14px;padding:9px 13px;font-size:13px;opacity:.82}
 #langBtn{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:22;padding:7px 11px;font-size:12.5px;opacity:.85}
 #saveBtn{position:fixed;bottom:max(66px,calc(env(safe-area-inset-bottom) + 58px));right:14px;left:auto;transform:none;z-index:21;background:linear-gradient(180deg,#b8324a,#8e2138);color:#fff;border:1px solid #ffb3c0;border-radius:999px;padding:10px 20px;font-size:14.5px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.5);display:none;font-family:Georgia,serif;white-space:nowrap}
-#pop{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);width:min(88vw,430px);max-height:62dvh;overflow:auto;z-index:80;background:rgba(255,248,232,.97);color:#4a2c1a;border-radius:16px;padding:18px 20px;font-size:16px;line-height:1.65;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.35s}
-#pop.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#pop{position:fixed;visibility:hidden;left:50%;bottom:88px;transform:translate(-50%,20px);width:min(88vw,430px);max-height:62dvh;overflow:auto;z-index:80;background:rgba(255,248,232,.97);color:#4a2c1a;border-radius:16px;padding:18px 20px;font-size:16px;line-height:1.65;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.35s}
+#pop.show{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
 #pop .zh{font-size:.86em;opacity:.75}
 #pop button{margin-top:11px;background:#8e2138;color:#fff;border:none;border-radius:999px;padding:7px 18px;cursor:pointer;font-family:Georgia,serif}
 .ticketCard{border:2px dashed #b98a5a;border-radius:12px;padding:14px 10px;background:#fffdf4;text-align:center}
@@ -108,10 +108,10 @@ canvas.fx{position:fixed;inset:0;pointer-events:none}
 <div id="zhSub">新年快乐，Полина！窗外有雪，心里温暖。这封信是写给你的。</div>
     </div>
     <canvas id="frost"></canvas>
-    <div id="hint">Протри стекло<small>проведи пальцем ✦ 用手指擦开雾气</small></div>
+    <div id="hint">Протри стекло<small>✦ 用手指擦开</small></div>
   </div>
   <div id="sill"></div>
-  <button class="item" id="cup" title="чай" aria-label="чай">🍵</button>
+  <button class="item" id="cup" title="вино и ванна" aria-label="вино и ванна" style="width:76px;font-size:27px;letter-spacing:-4px">🍷🛁</button>
   <button class="item" id="ticket" title="билет" aria-label="билет">🎟️</button>
   <button class="item" id="cassette" title="тишина" aria-label="тишина">📻</button>
   <button class="item" id="candle" title="свеча" aria-label="свеча"><span class="flame">🔥</span>🕯️</button>
@@ -123,14 +123,14 @@ canvas.fx{position:fixed;inset:0;pointer-events:none}
 <button class="corner" id="musicBtn" aria-label="звук">♪ Debussy · Clair de lune</button><audio id="bgMusic" src="https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg.mp3" preload="auto" loop playsinline webkit-playsinline></audio>
 <button class="corner" id="langBtn">RU / 中文</button>
 <button id="saveBtn">💌 Сохранить открытку · 保存明信片</button>
-<div id="pop"><div id="popText"></div><button onclick="hidePop()">хорошо</button></div>
+<div id="pop"><button id="popClose" aria-label="закрыть" style="position:absolute;top:8px;right:10px;background:none;color:#8e2138;font-size:20px;padding:2px 8px;margin:0">✕</button><div id="popText"></div><button onclick="hidePop()">хорошо</button></div>
 
 
 <button id="expandBtn">✉️ Открыть письмо · 展开完整信件</button>
 <button class="corner" id="fullBtn">📜 Всё письмо</button>
 <div id="fullLetter"><div id="fullCard">
 <div id="fullHead"><b>💌 Полина</b><span><button id="fullLang">中文</button><button id="fullClose">✕</button></span></div>
-<div id="fullScroll"><div id="fullRu"><div class="chapterNav"><a href="#ru-ch1">I · Куранты и расстояние</a><a href="#ru-ch2">II · Встреча с тобой</a><a href="#ru-ch3">III · Пожелания тебе</a><a href="#ru-ch4">IV · Байкал и будущее</a></div><section class="chapter" id="ru-ch1"><h3>I · Куранты и расстояние</h3><p>Дорогая Полина, с Новым годом! Когда зазвучали новогодние куранты, а за окном были огни и фейерверки, первым человеком, о котором я подумал, была ты.</p><p>Это наш первый Новый год вместе, и для меня он особенно важен. Хотя ты сейчас вернулась в Иркутск, и между нами далёкая дорога, снежные горы и холодная зима, и мы не можем, как другие, стоять рядом и держаться за руки, я совсем не чувствую, что мы далеко.</p><p>Потому что каждый раз, когда я думаю о тебе, у меня становится тепло на сердце, как будто ты рядом со мной и с улыбкой смотришь на меня.</p></section><section class="chapter" id="ru-ch2"><h3>II · Встреча с тобой</h3><p>Спасибо тебе, Полина, спасибо, что ты вошла в мою жизнь. Раньше мои дни были обычными, я всё время был занят, и в сердце как будто чего-то не хватало.</p><p>Только встретив тебя, я понял, что один человек действительно может осветить мир другого человека. Твоя улыбка делает меня счастливым, твой голос успокаивает меня, а твоя доброта и нежность заставляют меня становиться лучше.</p><p>Мне нравятся твои глаза, мне нравится, как ты серьёзно разговариваешь, мне нравится, какая ты милая и иногда с маленьким характером. Мне нравится всё в тебе, и я храню это в своём сердце.</p></section><section class="chapter" id="ru-ch3"><h3>III · Пожелания тебе</h3><p>В новом году у меня много-много желаний, но самое первое из них всегда одно — чтобы у тебя всё было хорошо. Я желаю тебе крепкого здоровья, чтобы ты не болела и тебе не было тяжело.</p><p>Я желаю, чтобы ты каждый день была радостной, чтобы улыбок у тебя было больше, чем слёз. Я желаю, чтобы учёба у тебя шла легко и успешно, чтобы всё, что ты учишь, у тебя получалось, чтобы экзамены проходили спокойно и хорошо, чтобы учителя и одноклассники рядом с тобой были добрыми людьми, а все твои старания возвращались к тебе добром.</p><p>Я желаю, чтобы все твои желания постепенно сбывались: чтобы ты могла поехать туда, куда хочешь, сделать то, что хочешь, и увидеть тех, кого хочешь увидеть.</p></section><section class="chapter" id="ru-ch4"><h3>IV · Байкал и будущее</h3><p>Я также надеюсь, что в новом году мы будем видеться чаще. Вместе будем медленно гулять по заснеженной улице, вместе посмотрим на синий зимний лёд Байкала, вместе будем фотографироваться, разговаривать до поздней ночи и превращать обычные дни в такие, которые хочется помнить.</p><p>Я буду ещё больше работать, ещё больше стараться зарабатывать и становиться надёжнее, потому что я хочу дать тебе спокойную жизнь.</p><p>Я хочу, чтобы, когда ты устанешь, у тебя было плечо, на которое можно опереться, когда тебе грустно — человек, который тебя утешит, а когда ты счастлива — человек, который смеётся вместе с тобой. Полина, что бы ни случилось в будущем, я хочу быть рядом с тобой.</p><p>Когда мы далеко, я буду разговаривать с тобой; когда ты устанешь от учёбы, я выслушаю тебя; когда ты будешь счастлива, я буду счастлив ещё больше, чем ты.</p><div class="quoteLine">Тебе не нужно нести всё одной, у тебя есть я.</div><p>С Новым годом, моя Полина, моя девочка! Пусть в новом году ветер Байкала обнимет тебя за меня, снег Иркутска будет рядом с тобой за меня, а моё сердце навсегда останется рядом с тобой.</p><p>Пусть мы станем ещё ближе и ещё счастливее, год за годом, и всегда идём дальше вместе.</p></section></div><div id="fullZh" style="display:none"><div class="chapterNav"><a href="#zh-ch1">I · 钟声与距离</a><a href="#zh-ch2">II · 遇见你</a><a href="#zh-ch3">III · 给你的新年愿望</a><a href="#zh-ch4">IV · 贝加尔湖与未来</a></div><section class="chapter" id="zh-ch1"><h3>I · 钟声与距离</h3><p>亲爱的 Полина，新年快乐！当新年的钟声响起，窗外都是灯光和烟火的时候，我第一个想到的人，就是你。这是我和你一起迎接的第一个新年，对我来说特别重要。虽然你现在回到了伊尔库茨克，我们之间隔着很远的路，隔着雪山和寒冬，不能像别人一样手牵手站在彼此身边，但我一点也不觉得我们远。因为每一次想起你，我都觉得心里暖暖的，就好像你就在我旁边，笑着看着我。</p></section><section class="chapter" id="zh-ch2"><h3>II · 遇见你</h3><p>谢谢你，Полина，谢谢你走进我的生活。以前我的日子很普通，每天忙忙碌碌，心里总觉得少了点什么。自从遇见你，我才知道，原来一个人真的可以让另一个人的世界亮起来。你的笑容让我开心，你的声音让我安心，你的善良和温柔让我想变得更好。我喜欢你的眼睛，喜欢你认真说话的样子，喜欢你可爱又有点小脾气的样子，你的每一个样子我都喜欢，都记在心里。</p></section><section class="chapter" id="zh-ch3"><h3>III · 给你的新年愿望</h3><p>新的一年，我有好多好多愿望，但排在最前面的，永远是希望你好。我希望你身体健康，不生病，不难受；我希望你每天开心，笑容比眼泪多；我希望你学习顺利，学的东西都能学会，考试都能顺顺利利，遇到的老师和同学都是好人，付出的努力都有回报；我希望你所有的愿望都能慢慢实现，想去的地方能去，想做的事能做，想见的人能见。</p></section><section class="chapter" id="zh-ch4"><h3>IV · 贝加尔湖与未来</h3><p>我也希望新的一年，我们能见面更多次。一起在下雪的街上慢慢散步，一起去看贝加尔湖冬天蓝色的冰，一起拍照，一起聊天聊到很晚，一起把平凡的日子过成值得记住的样子。我会更努力工作，更努力赚钱，更努力让自己变得可靠，因为我想给你安稳的生活，想在你累的时候有肩膀靠，想在你难过的时候有人哄，想在你开心的时候陪你一起笑。Полина，不管以后遇到什么，我都想陪着你。距离远的时候，我陪你聊天；你学习累的时候，我听你说话；你开心的时候，我比你还开心。</p><div class="quoteLine">你不用一个人扛所有事情，你有我。</div><p>新年快乐，我的 Полина，我的女孩。愿新的一年，贝加尔湖的风替我抱抱你，伊尔库茨克的雪替我陪着你，而我的心，永远在你身边。愿我们越来越亲近，越来越幸福，一年又一年，一直走下去。</p></section></div><div class="divert"><button id="cardBaikal">❄️ Байкал<br><span style="font-size:.82em;opacity:.75">синий лёд и снег</span></button><button id="cardDinner">🚶 Прогулка вместе<br><span style="font-size:.82em;opacity:.75">снег, Байкал и мы</span></button></div><div id="readEnd">С Новым годом, моя Полина! ❄️</div></div><div id="fullHint">листай вниз ↓ · 向下滑动阅读</div>
+<div id="fullScroll"><div id="fullRu"><div class="chapterNav"><a href="#ru-ch1">I · Куранты и расстояние</a><a href="#ru-ch2">II · Встреча с тобой</a><a href="#ru-ch3">III · Пожелания тебе</a><a href="#ru-ch4">IV · Ухань и будущее</a></div><section class="chapter" id="ru-ch1"><h3>I · Куранты и расстояние</h3><p>Дорогая Полина, с Новым годом! Когда зазвучали новогодние куранты, а за окном были огни и фейерверки, первым человеком, о котором я подумал, была ты.</p><p>Это наш первый Новый год вместе, и для меня он особенно важен. Хотя ты сейчас вернулась в Иркутск, и между нами далёкая дорога, снежные горы и холодная зима, и мы не можем, как другие, стоять рядом и держаться за руки, я совсем не чувствую, что мы далеко.</p><p>Потому что каждый раз, когда я думаю о тебе, у меня становится тепло на сердце, как будто ты рядом со мной и с улыбкой смотришь на меня.</p></section><section class="chapter" id="ru-ch2"><h3>II · Встреча с тобой</h3><p>Спасибо тебе, Полина, спасибо, что ты вошла в мою жизнь. Раньше мои дни были обычными, я всё время был занят, и в сердце как будто чего-то не хватало.</p><p>Только встретив тебя, я понял, что один человек действительно может осветить мир другого человека. Твоя улыбка делает меня счастливым, твой голос успокаивает меня, а твоя доброта и нежность заставляют меня становиться лучше.</p><p>Мне нравятся твои глаза, мне нравится, как ты серьёзно разговариваешь, мне нравится, какая ты милая и иногда с маленьким характером. Мне нравится всё в тебе, и я храню это в своём сердце.</p></section><section class="chapter" id="ru-ch3"><h3>III · Пожелания тебе</h3><p>В новом году у меня много-много желаний, но самое первое из них всегда одно — чтобы у тебя всё было хорошо. Я желаю тебе крепкого здоровья, чтобы ты не болела и тебе не было тяжело.</p><p>Я желаю, чтобы ты каждый день была радостной, чтобы улыбок у тебя было больше, чем слёз. Я желаю, чтобы учёба у тебя шла легко и успешно, чтобы всё, что ты учишь, у тебя получалось, чтобы экзамены проходили спокойно и хорошо, чтобы учителя и одноклассники рядом с тобой были добрыми людьми, а все твои старания возвращались к тебе добром.</p><p>Я желаю, чтобы все твои желания постепенно сбывались: чтобы ты могла поехать туда, куда хочешь, сделать то, что хочешь, и увидеть тех, кого хочешь увидеть.</p></section><section class="chapter" id="ru-ch4"><h3>IV · Ухань и будущее</h3><p>Я также надеюсь, что в новом году мы будем видеться чаще. Когда ты приедешь в Ухань, мы будем медленно гулять по заснеженным улицам, вместе смотреть на ночную Янцзы и огни города, фотографироваться, разговаривать до поздней ночи и превращать обычные дни в такие, которые хочется помнить.</p><p>Я буду ещё больше работать, ещё больше стараться зарабатывать и становиться надёжнее, потому что я хочу дать тебе спокойную жизнь.</p><p>Я хочу, чтобы, когда ты устанешь, у тебя было плечо, на которое можно опереться, когда тебе грустно — человек, который тебя утешит, а когда ты счастлива — человек, который смеётся вместе с тобой. Полина, что бы ни случилось в будущем, я хочу быть рядом с тобой.</p><p>Когда мы далеко, я буду разговаривать с тобой; когда ты устанешь от учёбы, я выслушаю тебя; когда ты будешь счастлива, я буду счастлив ещё больше, чем ты.</p><div class="quoteLine">Тебе не нужно нести всё одной, у тебя есть я.</div><p>С Новым годом, моя Полина, моя девочка! Пусть в новом году ты скорее приедешь в Ухань, и мы снова будем смотреть на ночной город и Янцзы рядом друг с другом, а моё сердце навсегда останется рядом с тобой.</p><p>Пусть мы станем ещё ближе и ещё счастливее, год за годом, и всегда идём дальше вместе.</p></section></div><div id="fullZh" style="display:none"><div class="chapterNav"><a href="#zh-ch1">I · 钟声与距离</a><a href="#zh-ch2">II · 遇见你</a><a href="#zh-ch3">III · 给你的新年愿望</a><a href="#zh-ch4">IV · 武汉与未来</a></div><section class="chapter" id="zh-ch1"><h3>I · 钟声与距离</h3><p>亲爱的 Полина，新年快乐！当新年的钟声响起，窗外都是灯光和烟火的时候，我第一个想到的人，就是你。这是我和你一起迎接的第一个新年，对我来说特别重要。虽然你现在回到了伊尔库茨克，我们之间隔着很远的路，隔着雪山和寒冬，不能像别人一样手牵手站在彼此身边，但我一点也不觉得我们远。因为每一次想起你，我都觉得心里暖暖的，就好像你就在我旁边，笑着看着我。</p></section><section class="chapter" id="zh-ch2"><h3>II · 遇见你</h3><p>谢谢你，Полина，谢谢你走进我的生活。以前我的日子很普通，每天忙忙碌碌，心里总觉得少了点什么。自从遇见你，我才知道，原来一个人真的可以让另一个人的世界亮起来。你的笑容让我开心，你的声音让我安心，你的善良和温柔让我想变得更好。我喜欢你的眼睛，喜欢你认真说话的样子，喜欢你可爱又有点小脾气的样子，你的每一个样子我都喜欢，都记在心里。</p></section><section class="chapter" id="zh-ch3"><h3>III · 给你的新年愿望</h3><p>新的一年，我有好多好多愿望，但排在最前面的，永远是希望你好。我希望你身体健康，不生病，不难受；我希望你每天开心，笑容比眼泪多；我希望你学习顺利，学的东西都能学会，考试都能顺顺利利，遇到的老师和同学都是好人，付出的努力都有回报；我希望你所有的愿望都能慢慢实现，想去的地方能去，想做的事能做，想见的人能见。</p></section><section class="chapter" id="zh-ch4"><h3>IV · 武汉与未来</h3><p>我也希望新的一年，我们能见面更多次。你来武汉的时候，我们一起在下雪的街上慢慢散步，一起看长江夜景和城市灯光，一起拍照，一起聊天聊到很晚，一起把平凡的日子过成值得记住的样子。我会更努力工作，更努力赚钱，更努力让自己变得可靠，因为我想给你安稳的生活，想在你累的时候有肩膀靠，想在你难过的时候有人哄，想在你开心的时候陪你一起笑。Полина，不管以后遇到什么，我都想陪着你。距离远的时候，我陪你聊天；你学习累的时候，我听你说话；你开心的时候，我比你还开心。</p><div class="quoteLine">你不用一个人扛所有事情，你有我。</div><p>新年快乐，我的 Полина，我的女孩。愿新的一年你早点来武汉，我们再一起看城市夜景和长江，而我的心，永远在你身边。愿我们越来越亲近，越来越幸福，一年又一年，一直走下去。</p></section></div><div class="divert"><button id="cardBaikal">🌃 Ухань<br><span style="font-size:.82em;opacity:.75">Янцзы и ночной город</span></button><button id="cardDinner">🚶 Прогулка вместе<br><span style="font-size:.82em;opacity:.75">снег, Ухань и мы</span></button></div><div id="readEnd">С Новым годом, моя Полина! ❄️</div></div><div id="fullHint">листай вниз ↓ · 向下滑动阅读</div>
 </div></div>
 <div id="envelopeWrap">
   <div id="envTitle">Полина 💌<br><span style="font-size:.62em;color:#cdd9ff">письмо в зимнюю ночь · 冬夜里的一封信</span></div>
@@ -246,7 +246,7 @@ const frost=document.getElementById('frost'),fr=frost.getContext('2d'),frame=doc
 let wiping=false,wiped=0,finaleDone=false,dissolved=false,startedWipe=false;
 function initFrost(){const r=frame.getBoundingClientRect();frost.width=r.width;frost.height=r.height;
  const g=fr.createLinearGradient(0,0,0,frost.height);
- g.addColorStop(0,'rgba(216,232,250,.97)');g.addColorStop(.5,'rgba(192,214,242,.95)');g.addColorStop(1,'rgba(170,198,234,.97)');
+ g.addColorStop(0,'rgba(222,236,252,.92)');g.addColorStop(.5,'rgba(202,222,246,.90)');g.addColorStop(1,'rgba(184,208,240,.92)');
  fr.globalCompositeOperation='source-over';fr.fillStyle=g;fr.fillRect(0,0,frost.width,frost.height);
  for(let i=0;i<850;i++){fr.fillStyle='rgba(255,255,255,'+(Math.random()*.5)+')';
   fr.beginPath();fr.arc(Math.random()*frost.width,Math.random()*frost.height,Math.random()*2.2,0,6.29);fr.fill();}
@@ -256,11 +256,16 @@ function initFrost(){const r=frame.getBoundingClientRect();frost.width=r.width;f
  fr.globalCompositeOperation='destination-out';}
 initFrost();
 addEventListener('resize',()=>{sizeFx();if(!dissolved&&wiped<.05)initFrost();});
+let lastWipe=null;
 function wipeAt(e){const r=frost.getBoundingClientRect();
- const cx=e.clientX-r.left,cy=e.clientY-r.top,rad=Math.max(r.width,r.height)*.09;
- const g=fr.createRadialGradient(cx,cy,0,cx,cy,rad);
- g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.72,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,0)');
- fr.fillStyle=g;fr.beginPath();fr.arc(cx,cy,rad,0,6.29);fr.fill();
+ const cx=e.clientX-r.left,cy=e.clientY-r.top,rad=Math.max(r.width,r.height)*.075;
+ fr.globalCompositeOperation='destination-out';
+ const pts=lastWipe?Math.max(1,Math.ceil(Math.hypot(cx-lastWipe.x,cy-lastWipe.y)/8)):1;
+ for(let i=0;i<=pts;i++){const x=lastWipe?lastWipe.x+(cx-lastWipe.x)*i/pts:cx,y=lastWipe?lastWipe.y+(cy-lastWipe.y)*i/pts:cy;
+  const g=fr.createRadialGradient(x,y,0,x,y,rad);
+  g.addColorStop(0,'rgba(255,255,255,.88)');g.addColorStop(.42,'rgba(255,255,255,.42)');g.addColorStop(.74,'rgba(255,255,255,.16)');g.addColorStop(1,'rgba(255,255,255,0)');
+  fr.fillStyle=g;fr.beginPath();fr.arc(x,y,rad,0,6.29);fr.fill();}
+ lastWipe={x:cx,y:cy};
  document.getElementById('hint').style.opacity=0;wipeSound();checkProgress();}
 let lastCheck=0;
 function checkProgress(){const now=Date.now();if(now-lastCheck<420)return;lastCheck=now;
@@ -282,8 +287,8 @@ frost.addEventListener('pointerdown',e=>{e.preventDefault();wiping=true;
  if(!startedWipe){startedWipe=true;if(!soundOn)setSound(true);}
  wipeAt(e);});
 frost.addEventListener('pointermove',e=>{if(wiping){e.preventDefault();wipeAt(e);}});
-addEventListener('pointerup',()=>wiping=false);
-addEventListener('pointercancel',()=>wiping=false);
+addEventListener('pointerup',()=>{wiping=false;lastWipe=null;});
+addEventListener('pointercancel',()=>{wiping=false;lastWipe=null;});
 document.addEventListener('touchmove',e=>{if(e.target===frost)e.preventDefault();},{passive:false});
 
 function doFinale(){if(finaleDone)return;finaleDone=true;
@@ -296,15 +301,17 @@ const pop=document.getElementById('pop'),popText=document.getElementById('popTex
 function duck(v){if(soundOn)fadeMusic(v<.5?.14:.32,700);if(AC&&master&&soundOn){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setValueAtTime(master.gain.value,AC.currentTime);master.gain.linearRampToValueAtTime(v,AC.currentTime+.6);}}
 function showPop(t){popText.innerHTML=t;pop.classList.add('show');duck(.3);}
 function hidePop(){pop.classList.remove('show');duck(.85);}
-document.getElementById('cup').onclick=()=>showPop(
- '🍵 Помнишь наш вечер в Ухане? Тёплый чай в руках, огни города и ты рядом. Я до сих пор улыбаюсь, когда вспоминаю, как мы не спеша шли и разговаривали обо всём на свете.<br><span class="zh">还记得我们在武汉的那个晚上吗？手里捧着热茶，城市的灯亮着，你就在旁边。想到我们慢慢走着、聊着天，我还是会忍不住笑。</span>');
+document.getElementById('popClose').onclick=e=>{e.stopPropagation();hidePop();};
+document.addEventListener('pointerdown',e=>{if(pop.classList.contains('show')&&!pop.contains(e.target)&&!e.target.closest('.item'))hidePop();});
+document.getElementById('cup').onclick=e=>{e.stopPropagation();showPop(
+ '🍷🛁 Помнишь тот вечер в Ухане? Мы пили вино и смотрели на ночной город, а рядом были ванна, тёплый пар и твой смех. Ты была рядом — и весь город за окном казался тихим и тёплым. Я до сих пор улыбаюсь, когда вспоминаю тот вечер.<br><span class="zh">还记得武汉那个晚上吗？喝着酒，看着城市的夜景，还有浴缸边的水汽和笑声，你就在旁边。窗外整座城市都变得安静又温暖。想到那个晚上，我还是会忍不住笑。</span>');};
 document.getElementById('ticket').onclick=()=>showPop(
  '<div class="ticketCard"><div style="font-size:13px;letter-spacing:.18em;opacity:.65">БИЛЕТ В СЛЕДУЮЩУЮ ВСТРЕЧУ</div>'+
- '<div class="route">Ухань ✈ Иркутск</div>'+
- '<div class="meta">Wuhan → Irkutsk · 2027 · Soon</div>'+
+ '<div class="route">Иркутск ✈ Ухань</div>'+
+ '<div class="meta">Irkutsk → Wuhan · 2027 · Soon</div>'+
  '<div class="meta">пассажир: Полина · место: рядом со мной</div></div>'+
- '<div style="margin-top:12px;text-align:left">Когда мы увидимся, я хочу:<br>1. гулять с тобой по снегу и смотреть на синий лёд Байкала;<br>2. фотографироваться вместе и разговаривать до поздней ночи;<br>3. просто сидеть рядом с горячим чаем и никуда не спешить.</div>'+
- '<span class="zh">下次见面想一起做的3件小事：一起雪地散步看贝加尔湖蓝冰、一起拍照聊天到很晚、捧着热茶坐在你身边慢慢聊天。</span>');
+ '<div style="margin-top:12px;text-align:left">Когда ты приедешь в Ухань, я хочу вместе с тобой:<br>1. запускать фейерверки;<br>2. гулять по городу и смотреть на ночную Янцзы;<br>3. путешествовать;<br>4. кататься на лыжах;<br>5. отдыхать в горячих источниках.</div>'+
+ '<span class="zh">你来武汉，下次见面想一起做的事：放烟花、散步看长江夜景、旅游、滑雪、泡温泉。</span>');
 document.getElementById('cassette').onclick=()=>{
  showPop('📻 ♪ Claude Debussy — Clair de lune<br><span style="font-size:.82em;opacity:.75">Piano: Laurens Goedhart · CC BY 3.0 · Wikimedia Commons</span><br><span class="zh">德彪西《月光》钢琴版</span>');};
 document.getElementById('candle').onclick=()=>{const c=document.getElementById('candle');
@@ -327,8 +334,8 @@ document.getElementById('fullLang').onclick=e=>{fullZh=!fullZh;
 
 document.querySelectorAll('.chapterNav a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('expandBtn').onclick=()=>document.getElementById('fullBtn').click();
-document.getElementById('cardBaikal').onclick=()=>showPop('❄️ Байкал зимой — синий лёд, тишина и снег. Я очень хочу однажды стоять там рядом с тобой и держать тебя за руку.<br><span class="zh">冬天的贝加尔湖，蓝色的冰、安静和雪。我好想有一天站在你身边，牵着你的手。</span>');
-document.getElementById('cardDinner').onclick=()=>showPop('🚶 Я хочу гулять с тобой по заснеженной улице, смотреть на синий лёд Байкала и держать тебя за руку.<br><span class="zh">我想和你在下雪的街上散步，看贝加尔湖蓝色的冰，牵着你的手。</span>');
+document.getElementById('cardBaikal').onclick=()=>showPop('🌃 Когда ты приедешь в Ухань, мы будем смотреть на ночную Янцзы и огни города. Я очень хочу снова стоять рядом с тобой и держать тебя за руку.<br><span class="zh">你来武汉的时候，我们一起看长江夜景和城市灯光。我好想再站在你身边，牵着你的手。</span>');
+document.getElementById('cardDinner').onclick=()=>showPop('🚶 Я хочу гулять с тобой по заснеженному Уханю, смотреть на ночную Янцзы и держать тебя за руку.<br><span class="zh">我想和你在武汉下雪的街上散步，看长江夜景，牵着你的手。</span>');
 let readEndDone=false;
 document.getElementById('fullScroll').addEventListener('scroll',e=>{const el=e.target;
  if(el.scrollTop+el.clientHeight>=el.scrollHeight-36&&!readEndDone){readEndDone=true;
